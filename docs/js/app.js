@@ -162,26 +162,39 @@ function triggerAlarmRing(alarm) {
 function handleDownloadAndroid() {
   const url = String(LUMA_WEB_CONFIG.ANDROID_APK_RELEASE_URL || "").trim();
   const releasesUrl = String(LUMA_WEB_CONFIG.ANDROID_RELEASES_PAGE_URL || "").trim();
+  const filename = String(LUMA_WEB_CONFIG.ANDROID_APK_FILENAME || "LUMA.apk").trim();
 
   if (url) {
-    window.open(url, "_blank", "noopener,noreferrer");
-    showToast("Starting LUMA Android APK download...");
+    // Trigger immediate 1-tap browser download for both relative (./downloads/LUMA.apk) and GitHub Release URLs
+    const a = document.createElement("a");
+    a.href = url;
+    a.setAttribute("download", filename);
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(`Downloading ${filename}...`);
     return;
   }
 
   openModal("Download LUMA for Android", `
     <p class="text-sm muted">
-      The Android APK release URL has not been configured yet in <code>docs/config.js</code>.
-      LUMA never invents a placeholder link.
+      Connect your APK once in <code>docs/config.js</code> so tapping <strong>Download LUMA for Android</strong> starts downloading immediately.
     </p>
     <div class="card-subtle col" style="gap:8px;">
-      <strong class="text-sm">How to enable 1-click APK downloads:</strong>
-      <ol class="text-xs muted" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-        <li>Push a version tag (e.g. <code>git tag v1.0.0 && git push origin v1.0.0</code>) so <code>.github/workflows/build-apk.yml</code> automatically builds and publishes <code>${escapeHtml(LUMA_WEB_CONFIG.ANDROID_APK_FILENAME)}</code> to GitHub Releases.</li>
-        <li>Open <code>docs/config.js</code> and set <code>ANDROID_APK_RELEASE_URL</code> to your GitHub Release APK URL.</li>
+      <strong class="text-sm">Option 1 (Recommended): GitHub Releases Auto-Build</strong>
+      <ol class="text-xs muted" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;">
+        <li>Push a release tag (<code>git tag v1.0.0 && git push origin v1.0.0</code>) so <code>.github/workflows/build-apk.yml</code> builds and publishes <code>LUMA-debug.apk</code>.</li>
+        <li>Set <code>ANDROID_APK_RELEASE_URL</code> in <code>docs/config.js</code> to:<br><code>https://github.com/&lt;username&gt;/&lt;repo&gt;/releases/latest/download/LUMA-debug.apk</code></li>
       </ol>
     </div>
-    <pre class="code-block">ANDROID_APK_RELEASE_URL: "https://github.com/&lt;owner&gt;/&lt;repo&gt;/releases/latest/download/${escapeHtml(LUMA_WEB_CONFIG.ANDROID_APK_FILENAME)}"</pre>
+    <div class="card-subtle col" style="gap:8px;">
+      <strong class="text-sm">Option 2: Host APK Directly Inside <code>docs/downloads/</code></strong>
+      <ol class="text-xs muted" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;">
+        <li>Copy your APK into <code>docs/downloads/LUMA.apk</code> and commit it to GitHub.</li>
+        <li>Set <code>ANDROID_APK_RELEASE_URL: "./downloads/LUMA.apk"</code> in <code>docs/config.js</code>.</li>
+      </ol>
+    </div>
     <div class="modal-actions">
       ${releasesUrl ? `<a class="btn btn-secondary" href="${escapeHtml(releasesUrl)}" target="_blank" rel="noopener">Open Releases Page</a>` : ""}
       <button class="btn btn-primary" data-close-modal-btn>Got It</button>
@@ -239,7 +252,7 @@ function renderApp() {
   if (railEl) {
     railEl.innerHTML = `
       <div class="rail-brand">
-        <img src="./assets/luma-icon.svg" alt="LUMA icon" />
+        <img src="./assets/luma-icon.png" alt="LUMA icon" />
         <div>
           <div class="rail-brand-title">LUMA</div>
           <div class="rail-brand-sub">Web Edition</div>
@@ -295,7 +308,7 @@ function renderApp() {
     topbarEl.innerHTML = `
       <div class="topbar-inner">
         <div class="topbar-left">
-          <img class="topbar-logo topbar-logo-mobile" src="./assets/luma-icon.svg" alt="LUMA" />
+          <img class="topbar-logo topbar-logo-mobile" src="./assets/luma-icon.png" alt="LUMA" />
           <div class="col" style="gap:1px;min-width:0;">
             <div class="topbar-title">${escapeHtml(routeMeta.title)}</div>
             <div class="topbar-subtitle">${escapeHtml(routeMeta.sub)}</div>

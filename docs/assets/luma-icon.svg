@@ -1,23 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#111815"/>
-      <stop offset="100%" stop-color="#090B0E"/>
+    <linearGradient id="crescentGrad" x1="22" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
-    <radialGradient id="orb" cx="44%" cy="38%" r="55%">
-      <stop offset="0%" stop-color="#ECFDF5"/>
-      <stop offset="55%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#0F766E"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="20" y1="90" x2="108" y2="38" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.25"/>
-      <stop offset="50%" stop-color="#ECFDF5" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35"/>
+    <linearGradient id="starGrad" x1="56" y1="34" x2="92" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#A7F3D0"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
-  <ellipse cx="64" cy="68" rx="44" ry="15" transform="rotate(-16 64 68)" stroke="url(#ring)" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="64" cy="62" r="28" fill="url(#orb)"/>
-  <circle cx="54" cy="52" r="7" fill="#FFFFFF" fill-opacity="0.55"/>
-  <circle cx="96" cy="36" r="4.5" fill="#4ADE80"/>
+  <rect width="128" height="128" rx="30" fill="#0B0E13"/>
+  <path d="M67.5 27.5C46 28 29 45.5 29 67C29 88.5 46.5 106 68 106C84.5 106 98.5 95.8 104.2 81.2C96.8 89.2 86.2 94.2 74.5 94.2C52.5 94.2 35.8 76.5 35.8 55.2C35.8 43.8 41.2 33.6 49.5 27.5C55.2 26.8 61.5 27.1 67.5 27.5Z" fill="url(#crescentGrad)"/>
+  <path d="M74 37L79.5 52.5L95 58L79.5 63.5L74 79L68.5 63.5L53 58L68.5 52.5L74 37Z" fill="url(#starGrad)"/>
 </svg>

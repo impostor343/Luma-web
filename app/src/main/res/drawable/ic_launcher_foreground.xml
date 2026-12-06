@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/luma_launcher_art_1796485961938"
+        android:drawable="@drawable/luma_minimal_icon_1796539451063"
         android:gravity="center" />
 </layer-list>
