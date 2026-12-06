@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="crescentGrad" x1="22" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="52%" stop-color="#6EE7B7"/>
+    <linearGradient id="prismA" x1="28" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="48%" stop-color="#34D399"/>
       <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
-    <linearGradient id="starGrad" x1="56" y1="34" x2="92" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#A7F3D0"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+    <linearGradient id="prismB" x1="100" y1="24" x2="28" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="52%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
     </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="30" fill="#0B0E13"/>
-  <path d="M67.5 27.5C46 28 29 45.5 29 67C29 88.5 46.5 106 68 106C84.5 106 98.5 95.8 104.2 81.2C96.8 89.2 86.2 94.2 74.5 94.2C52.5 94.2 35.8 76.5 35.8 55.2C35.8 43.8 41.2 33.6 49.5 27.5C55.2 26.8 61.5 27.1 67.5 27.5Z" fill="url(#crescentGrad)"/>
-  <path d="M74 37L79.5 52.5L95 58L79.5 63.5L74 79L68.5 63.5L53 58L68.5 52.5L74 37Z" fill="url(#starGrad)"/>
+  <rect width="128" height="128" rx="30" fill="#080C0D"/>
+  <path d="M64 20L96 58L64 88L32 58L64 20Z" stroke="url(#prismA)" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M64 40L96 70L64 108L32 70L64 40Z" stroke="url(#prismB)" stroke-width="11" stroke-linejoin="round" stroke-opacity="0.92"/>
 </svg>
