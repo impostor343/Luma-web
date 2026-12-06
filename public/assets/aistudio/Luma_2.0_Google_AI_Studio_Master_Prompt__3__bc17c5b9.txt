@@ -1,0 +1,2627 @@
+================================================================================
+CRITICAL CORRECTION: THIS IS A STANDALONE PRODUCT SPECIFICATION
+NO SOURCE ZIP WILL BE PROVIDED TO GOOGLE AI STUDIO
+================================================================================
+
+The user will provide ONLY:
+1. This complete prompt.
+2. The generated Dribbble-inspired Luma UI reference image.
+
+The user will NOT provide the current Luma ZIP, repository, source code, README,
+screenshots, database, or any other source material to Google AI Studio.
+
+Therefore:
+- DO NOT ask the user to upload the old ZIP.
+- DO NOT tell Google AI Studio to inspect an unavailable ZIP.
+- DO NOT make the prompt dependent on source files, file paths, source code,
+  screenshots, class names, or a repository being attached.
+- This document itself is the complete functional product specification.
+- Build the complete Luma 2.0 product from the feature inventory and behavioural
+  requirements written here.
+- The feature inventory below was prepared by auditing the user's uploaded
+  Luma project separately. Treat it as the authoritative description of the
+  product to recreate and improve.
+- Where a behaviour is explicitly stated below, implement it. Where an existing
+  implementation detail was not available or not safe to infer, choose a robust,
+  user-friendly implementation and document the decision. Do not invent claims
+  that an old implementation supported a behaviour that is not specified here.
+- The goal is to reproduce the full product capability, not to reproduce the old
+  source architecture line-for-line. Build a clean, maintainable implementation
+  with equivalent or better functionality.
+- Do not reduce the product to a calendar, habit tracker, alarm clock or simple
+  to-do list. Luma is a modular personal life-management companion.
+
+================================================================================
+EXHAUSTIVE SOURCE-AUDITED FEATURE CATALOGUE
+EVERY ITEM BELOW IS IN SCOPE
+================================================================================
+
+The following catalogue is a detailed inventory of the uploaded Luma project's
+actual modules, data domains, visible workflows, configuration systems and
+platform integrations, expressed as a standalone build specification. Preserve
+every relevant capability, professionalise it, and make it configurable for a
+broad audience.
+
+01. APPLICATION FOUNDATION AND NAVIGATION
+- Native Android application.
+- Home, Calendar, College, Bytewise (remove this module for public Luma 2.0),
+  Reviews, Diary/Journal, Alarms, Customize, Settings and related detail flows.
+- Main bottom navigation with animated tab host and transitions.
+- App-wide theme, typography, colour system, reusable cards, dividers, pills,
+  segmented controls, progress bars, expandable surfaces and empty states.
+- Deep links/navigation from widgets, notifications, reminders and alarms to
+  the correct screen/date/item.
+- Preserve independent modules and allow optional modules to be hidden or
+  disabled without deleting their data.
+- Keep app usable offline and without account creation.
+
+02. HOME DASHBOARD
+- Daily home screen / daily cockpit.
+- Date-aware content and day context.
+- Mascot/companion and its current expression.
+- Daily progress indicator and month-to-date progress indicator.
+- Today's college lecture/timetable preview with quick attendance marking.
+- Today's personal/calendar agenda.
+- Upcoming deadlines and urgent items.
+- Quick-add shortcuts.
+- Freestyle controls and current state.
+- Sleep status/banner and sleep logging entry point.
+- Daily motivational quote/line card.
+- Daily history/progress information.
+- Useful summary cards with tap-through navigation to full modules.
+- Empty, loading, error, first-use and no-upcoming-items states.
+- User-controlled visibility, ordering and density of dashboard cards.
+- No forced greeting, no unnecessary social language, no false progress.
+
+03. CALENDAR — MONTH VIEW
+- Monthly grid.
+- Previous/next month navigation.
+- Jump to today.
+- Date selection and selected-date visual state.
+- Colour-coded event pills inside calendar cells.
+- Multiple events on one date with sensible overflow handling.
+- Category colour overrides.
+- Quick-add action/modal.
+- Selected-date agenda list.
+- Date-specific navigation into hourly/day view.
+- Month/year header and clear month context.
+- Support different week-start preferences and locale date formats.
+- Responsive layout for small and large Android screens.
+
+04. CALENDAR — FOUR DISTINCT ITEM TYPES
+Preserve four different item types and their time semantics:
+- Event: date/all-day item, no required start/end time.
+- Schedule: start and end time.
+- Task: start and end time, completion state, optional deadline and early finish.
+- Reminder: one trigger time, not a duration block.
+
+For all item types support as appropriate:
+- Title.
+- Description/notes.
+- Date.
+- Start/end or single time according to item type.
+- Location.
+- Category.
+- Colour override.
+- Completion state and completion timestamp.
+- Deadline flag.
+- Routine/repeat flag.
+- Routine weekdays.
+- Early-finish enabled setting.
+- College semester and subject association where applicable.
+- Created/updated timestamps and reliable edit history.
+- Create, view, edit, complete, uncomplete, reschedule and delete flows.
+- Confirmation for destructive operations.
+- Multi-day date spans where applicable.
+- All-day and timed item display.
+- Quick-add and full editor paths.
+- Search/filtering and date-based browsing.
+
+05. CALENDAR CATEGORIES AND MAIN GROUPS
+- Main groups: Event, Schedule, Task, Reminder.
+- Event categories:
+  * Working Day.
+  * Holiday.
+- Schedule categories:
+  * College Lectures.
+  * College Exams.
+  * Personal.
+  * Movies.
+  * Series.
+  * Books.
+  * Study/Reading.
+  * Custom.
+  * Diary marker (internal marker only; not a second diary record).
+- Task categories:
+  * Assignments.
+  * Projects.
+  * Deadlines.
+- Reminder categories:
+  * College Reminder.
+  * Personal Reminder.
+- Retain any user-created/custom category.
+- Each category has a default label, colour, main group and reminder behaviour.
+- Users can rename labels, choose colours/icons, reorder categories, add custom
+  categories, archive unused categories and set defaults.
+- Category customisation must not corrupt historical records or silently move
+  old records into unrelated categories.
+- Hide internal-only categories from ordinary creation menus where appropriate.
+- Keep categories broad-audience friendly; users can adapt College labels or
+  disable the College module.
+
+06. CALENDAR — REMINDER RULES AND NOTIFICATIONS
+- Multiple reminder rules per calendar item.
+- Category-level default reminder rules.
+- Item-specific reminder overrides.
+- Reminder offset value and unit: minutes, hours or days.
+- Offset before event/start and supported at-start/after-start rules.
+- Enable/disable individual rules.
+- Notification enabled/disabled.
+- Flash interruption enabled/disabled.
+- Sound enabled/disabled.
+- Vibration enabled/disabled.
+- Alarm mode: normal tone, read-aloud, vibration-only, or none as applicable.
+- Selectable system alarm sound URI / custom sound where supported.
+- Default offsets by category, including sensible defaults for personal tasks,
+  lectures, exams, assignments, deadlines, movies/series, reading, routines,
+  custom events, college reminders and personal reminders.
+- Editing an event reschedules its reminders.
+- Completing/deleting an event cancels stale reminders.
+- Changing category defaults does not silently overwrite item-specific settings.
+- No duplicate notifications after edits, reboot or repeated receiver delivery.
+- Notification channels and user-visible permission controls.
+- Quiet hours and sound/vibration preferences.
+- Notification privacy controls for locked Journal content.
+
+07. CALENDAR — HOURLY / DAY VIEW
+- Hourly timeline/day panel.
+- Configurable visible hour range.
+- Time-based placement of schedule/task items.
+- All-day items shown separately.
+- Date navigation.
+- Current-time context where useful.
+- Daily agenda rows and event detail access.
+- Day history.
+- Freestyle activity logs represented in the day view where appropriate.
+- Diary presence represented by a short marker only, never diary body text.
+- Clear handling of overlapping events.
+- Readable layout and no clipped titles or time labels.
+
+08. CALENDAR — MONTHLY WRAP
+- Monthly wrap/summary screen.
+- Historical month selection.
+- Month-level progress and summary.
+- Meaningful counts/totals based on actual saved data.
+- Drill-down into dates and underlying records.
+- Empty month state.
+- Stable historical summaries even when current preferences change.
+- Do not fabricate metrics or use future dates as completed activity.
+
+09. DEADLINES AND TASK COMPLETION
+- Deadline-specific category and visual urgency.
+- Upcoming deadline counts.
+- Deadline number badge on mascot where enabled.
+- Deadline-aware dashboard presentation.
+- Task completion state and completed timestamp.
+- Early finish option.
+- Completion prompt/confirmation where appropriate.
+- Reschedule, snooze or defer flows where supported.
+- Reminder cancellation after completion.
+- No accidental deletion when completing a task.
+- Deadline urgency settings and non-shaming language.
+
+10. FREESTYLE — SESSION CONTROLS
+- Three states: OFF, ON and PAUSE.
+- Start/resume, pause, continue and stop.
+- Accumulated elapsed time across pauses.
+- Current session start time.
+- Correct time accounting when switching states.
+- Stop saves the completed activity session/log as applicable.
+- OFF resets the active session state.
+- Persist state robustly across process death and device reboot where appropriate.
+- Show current status and elapsed time.
+- Hourly check-in interruption only while Freestyle is active and according to
+  the configured PAUSE/OFF rules.
+- Never schedule check-ins while OFF.
+- Make the state and next check-in understandable.
+
+11. FREESTYLE — ACTIVITY TYPES AND LOGGING
+Preserve existing activity types:
+- Movies.
+- Series.
+- Social Media.
+- Doomscrolling.
+- Did Nothing.
+- Study/Reading.
+- Learning.
+- Personal.
+- Custom.
+
+For each log:
+- Activity type.
+- Title.
+- Notes.
+- Start timestamp.
+- End timestamp.
+- Duration in minutes.
+- Local date.
+- Optional review-created/linked state.
+- Edit and delete.
+- Manual entry and session-derived entry.
+- Split a Freestyle session into multiple activity logs where supported.
+- Create a review from reviewable activity types.
+- Suggest a review category based on activity type.
+- Custom activity type names.
+- User-selected category colour/icon/order and optional point contribution.
+- Never automatically monitor social apps or inspect screen contents.
+- Downtime and "did nothing" are valid logs; do not shame users.
+
+12. FLASH INTERRUPTION SYSTEM — KEEP AS A FIRST-CLASS FEATURE
+- Full-screen/actionable flash interruption, not merely a notification banner.
+- Scheduled interruption for selected reminder rules.
+- Hourly Freestyle check-in interruption while active.
+- User-controlled global flash enable/disable.
+- Per-reminder/per-item flash enable/disable.
+- Flash overlay/popup with context and actionable buttons.
+- Preserve an excuse/skip/reason pathway.
+- Allow appropriate completion/logging, snooze, dismiss, skip or reason actions.
+- Respect user setting for whether to respect screen-off state.
+- Respect quiet hours and all relevant system permissions.
+- Explain overlay and notification permissions at the point of use.
+- Do not use Accessibility Service permission as a workaround.
+- Do not interrupt emergency flows, calls or explicitly disabled periods.
+- Avoid duplicate or repeated interruptions after dismissal/snooze.
+- Provide test/preview action in settings.
+- If Android prevents the overlay, show a truthful fallback notification.
+- Make interruption frequency and intensity configurable.
+- Provide accessible controls, screen-reader descriptions and reduced motion.
+
+13. SLEEP TRACKING
+- Sleep banner/status on Home.
+- Start sleep / record bedtime.
+- Wake-up/end sleep.
+- Manual add sleep log.
+- Edit sleep log.
+- Sleep start timestamp and wake timestamp.
+- Duration calculation.
+- Overnight sessions spanning midnight.
+- Open/incomplete session state.
+- Daily assignment and display.
+- Sleep mode settings/card.
+- Configurable sleep maximum/target.
+- Default 8-hour maximum.
+- Default penalty 2 points per completed extra hour, configurable in Customize.
+- Completed-hour rounding by default; no automatic rounding partial hours upward.
+- Sleepy mascot behaviour while sleeping where appropriate.
+- Oversleep threshold/angry mood setting if enabled.
+- Late entry/edit warning with old/new duration and old/new penalty preview.
+- Confirm adjustment before applying.
+- Reverse/adjust previous ledger entry instead of double deduction.
+- Detect overlap/duplicate logs.
+- Do not apply final penalty to an open/incomplete/invalid session.
+
+14. DAILY AND MONTHLY PRODUCTIVITY / TIME-USE ENGINE
+- Eight 3-hour time blocks:
+  12 AM–3 AM, 3 AM–6 AM, 6 AM–9 AM, 9 AM–12 PM,
+  12 PM–3 PM, 3 PM–6 PM, 6 PM–9 PM, 9 PM–12 AM.
+- Day-time breakdown by time bucket.
+- Timed blocks with start/end minutes.
+- Untimed claims with duration minutes where supported.
+- Activity allocation across blocks.
+- Avoid double counting overlapping or duplicated time claims.
+- Daily record and daily score.
+- Block score and daily progress.
+- Month summary and month wrap.
+- Future blocks excluded, not treated as zero.
+- Started/current blocks follow the established partial-block rules.
+- One central calculation engine drives Home, history, mascot and widgets.
+- Clear explanation of how each block and daily score was calculated.
+- Support manual and Freestyle contributions where configured.
+- Preserve historical score semantics and make changes transparent.
+
+15. POINTS AND CUSTOM RULES
+- Custom point values/rates by activity/category.
+- Point overrides for categories.
+- Planned activity points.
+- Unplanned activity points where configured.
+- Positive and negative adjustments.
+- Alarm missed penalty.
+- Sleep overshoot penalty.
+- Point calculation transparency.
+- Custom point labels and descriptions.
+- Centralise all point values in Settings > Customize Points & Rules.
+- Do not scatter hidden point controls throughout modules.
+- Preserve rule defaults and explain them.
+- Allow reset to defaults and safe custom presets.
+- Point ledger with reason, source, timestamp, amount and reversals.
+- Avoid double counting.
+- Historical records must not silently recalculate.
+- Require preview and confirmation before any historical recalculation.
+
+16. MASCOT / COMPANION MOOD ENGINE
+- Mascot daily state.
+- Daily progress percentage.
+- Completed count / total count.
+- Deadline count.
+- Automatic expression mode.
+- Manual expression mode.
+- Configurable mood thresholds: celebrate, happy, neutral, sad.
+- Expression assets:
+  Celebrate, Happy, Neutral, Sleepy, Sad, Panic, Crying, Angry.
+- Mood engine input/result.
+- Mood and score are distinct concepts.
+- Do not instantly change to happy after one completed task.
+- Personal tasks must not independently cause emotional judgement unless user
+  explicitly enables it.
+- Sleepy state when appropriate during sleep.
+- Panic/deadline urgency display where configured.
+- Optional companion visibility and widget.
+- Respect user preference to disable mascot entirely.
+- Non-shaming and explainable behaviour.
+- Preserve original mascot identity as an option; new original mascot families
+  can be optional and must not replace it without approval.
+
+17. DAILY MOTIVATIONAL QUOTES / PERSONAL LINES
+- Built-in daily quote data.
+- Daily quote provider/selection.
+- Quote mode selection: built-in lines or user's own lines.
+- Add custom line.
+- Optional speaker/attribution.
+- Edit custom line.
+- Delete custom line.
+- Limit/validation for entries.
+- Empty custom-line fallback to built-in quotes.
+- Home motivational card.
+- Quote visibility and mode configurable.
+- No false attribution or invented source claims.
+
+18. REVIEWS — INDEPENDENT PERSISTENT LIBRARY
+Review categories:
+- Exams.
+- Movies.
+- Series.
+- Books.
+- Lectures.
+- Study Topics.
+- Projects.
+- Others/Custom.
+
+Review fields and functions:
+- Title.
+- Category/custom category.
+- Date.
+- 0.5-step rating.
+- Written review.
+- Good things.
+- Bad things.
+- Tags.
+- Description.
+- Cover image URI.
+- Episode reference.
+- Series reference.
+- Personal notes.
+- Genre.
+- Emotional reaction.
+- Favourite moments.
+- Understanding rating (1–5).
+- Difficulty (Easy/Medium/Hard).
+- Key takeaways.
+- What was learned.
+- Needs revision flag.
+- Source calendar event reference.
+- Source Freestyle log reference.
+- Track completion toggle.
+- Completed/not completed state.
+- Created/updated timestamps.
+- Search and filters.
+- Category-based card presentation.
+- Create/edit/delete review.
+- Cover selection and crop dialog.
+- AI media import dialog.
+- AI movie import dialog.
+- Review remains after linked task/event is deleted.
+- Review remains after linked Freestyle log is deleted.
+- Do not cascade-delete reviews from calendar or Freestyle records.
+- Reviews are a separate persistent domain from diary entries.
+
+19. SERIES LIBRARY / SEASONS / EPISODES
+- Separate series record.
+- Series title.
+- Cover text and optional cover image.
+- Season/episode counts.
+- Season episode-count list.
+- Description.
+- Genre.
+- Release year.
+- Series detail screen.
+- Series widgets/cards.
+- Episode reference on a review.
+- Episode-level review linkage.
+- Season and episode navigation/progress.
+- Preserve series as series, not generic movie review.
+- Edit series and add series dialog.
+- AI media import and validation.
+- Cover crop and image handling.
+- Search/filter series and associated reviews.
+
+20. DIARY / JOURNAL
+- Diary list and date-based browsing.
+- Diary editor.
+- Create, edit and delete entries.
+- Entry date.
+- Time of day/minutes from midnight.
+- Title.
+- Body text.
+- Mood.
+- Tags.
+- Category.
+- Linked calendar marker ID.
+- Created/updated timestamps.
+- Diary moods: Good, Calm, Grateful, Proud, Tired, Stressed, Low.
+- Diary categories: Personal and Power.
+- Power entries require the Power PIN/lock flow.
+- Diary screen and editor dialog.
+- Diary entries may create a short calendar marker.
+- Calendar marker must never expose diary body text.
+- Deleting marker must not delete diary entry.
+- Pending diary entry navigation where applicable.
+- Diary lock and privacy protections.
+- Diary content must not appear in widgets, notifications, app switcher or
+  crash reports unless explicitly allowed by privacy settings.
+
+21. COLLEGE — SEMESTER MANAGEMENT
+- Create/edit semester.
+- Semester name.
+- Semester number.
+- Start date.
+- End date.
+- Attendance threshold percentage (default 70%).
+- Whether cancelled lectures count in total.
+- Active semester.
+- Archived semester.
+- Semester notes.
+- Created timestamp.
+- Switch active semester.
+- Archive and reopen.
+- Multiple semesters with separate subjects, timetable and results.
+- Do not force College usage on non-students.
+
+22. COLLEGE — SUBJECT MANAGEMENT
+- Subject name.
+- Subject code.
+- Teacher.
+- Default room.
+- Default building.
+- Subject colour.
+- Notes.
+- Semester association.
+- Create/edit/delete subject.
+- Subject detail and lecture association.
+- Protect subject-linked history when editing/deleting.
+
+23. COLLEGE — WEEKLY TIMETABLE
+- Weekly timetable grid.
+- Day of week (Monday–Sunday).
+- Lecture number.
+- Subject.
+- Start time.
+- End time.
+- Room.
+- Building.
+- Teacher.
+- Notes.
+- Create/edit/delete lecture.
+- Lecture detail screen.
+- Today's lecture preview on Home.
+- Lecture navigation from College and Calendar.
+- Timetable must adapt to different schedules and institutions.
+- AM/PM display by default with optional 24-hour mode.
+
+24. COLLEGE — ATTENDANCE TRACKING
+- Attendance states: Attended, Absent/Not Attended, Cancelled, Holiday.
+- Distinguish pending/unmarked from all four states; pending is not attended
+  and is not absent.
+- Date-specific attendance record.
+- Semester, subject and lecture association.
+- Marked timestamp and updated timestamp.
+- Notes.
+- Unique record per semester/lecture/date.
+- Attendance history/audit log.
+- Previous status and new status.
+- Changed timestamp and reason.
+- Quick attendance marking from Home/lecture view.
+- Per-subject attendance.
+- Overall attendance summary.
+- Configurable threshold.
+- Safe absences/skippable count.
+- Recovery lectures/required attendance guidance.
+- Integer-safe threshold calculation.
+- Future lectures excluded.
+- Cancelled/holiday exclusion follows the configured semester policy.
+- Historical attendance edits recorded.
+- No duplicate lecture attendance on import.
+- Clear explanations for how attendance percentage and safe absences are derived.
+
+25. COLLEGE — EXAMS, ASSIGNMENTS AND RESULTS
+- Exams as calendar/college schedule items.
+- Assignments as task items.
+- Subject-linked assessment records where applicable.
+- Results section.
+- Result semester entity.
+- Result subject entity.
+- Internal marks entity.
+- Mid-semester marks.
+- Internal assessment marks.
+- Total/internal mark calculations.
+- Bonus mark rules and allocation logic already established by user.
+- Display subject marks and summary.
+- Input validation and missing-mark states.
+- Exam mood/context based on days to next exam and exam-day active state.
+- Do not fabricate grades or change the user's bonus policy silently.
+- Preserve prior result data and calculations.
+
+26. COLLEGE — AI IMPORT ASSISTANT
+- AI import assistant screen.
+- Prompt/schema generation.
+- Structured JSON import.
+- CSV import.
+- Table/text paste import.
+- Storage Access Framework file selection.
+- Validation preview before applying.
+- Semester metadata.
+- Semester name/number/date range.
+- Subject import.
+- Lecture/timetable import.
+- Academic items.
+- Day labels.
+- Events/holidays/exams/assignments where supported.
+- Duplicate detection.
+- Field-level validation errors.
+- Import summary.
+- Confirmation before writing.
+- Select target semester.
+- Safe re-import without duplicate subjects/lectures/events.
+- No mandatory network request; users may prepare data with an external AI tool.
+- Make clear what is imported and what is not.
+
+27. ALARMS — CLOCK ALARM MODULE
+- Separate clock alarm screen and editor.
+- Create/edit/delete alarms.
+- Enable/disable each alarm.
+- Hour and minute.
+- AM/PM display.
+- Repeat weekdays selection (Monday–Sunday).
+- One-time alarm when no repeat days selected; one-time alarm turns itself off
+  after ringing.
+- Label.
+- Sound mode:
+  * Tone.
+  * Read aloud.
+  * Vibration only.
+  * None/disabled as supported.
+- Alarm tone picker.
+- System alarm tone selection.
+- Custom audio URI selection where supported.
+- Sound enabled/disabled.
+- Vibration enabled/disabled.
+- Read alarm label aloud using text-to-speech.
+- Read-aloud voice/rate/volume options where supported.
+- Vibration-only must never play audio.
+- Ring screen/activity.
+- Ring service.
+- Alarm player.
+- Snooze.
+- Dismiss/stop.
+- Repeat-day summary and next ring.
+- Exact alarm permission flow.
+- Schedule after boot and app update.
+- Handle timezone changes and DST.
+- Avoid duplicate ring after receiver/service/activity recreation.
+- Correct audio focus, wake lock, foreground service and cleanup.
+- Offline operation.
+- No advertising on alarm screens.
+
+28. ALARM OUTCOMES AND MISSED ALARM PENALTY
+- Record outcome per alarm occurrence.
+- Distinguish rang, dismissed/stopped, snoozed, missed and uncertain delivery.
+- Configurable grace period, default 5 minutes.
+- If alarm was delivered and remains unhandled after grace, mark missed according
+  to the selected policy.
+- Missed-alarm deduction amount configurable in Customize Points & Rules.
+- Snooze policy configurable and visible.
+- No penalty if Android did not deliver the alarm or delivery is uncertain.
+- One penalty maximum per alarm occurrence.
+- Recurring alarm occurrences are separate.
+- Correct mistaken outcome through explicit correction and point reversal.
+- Point ledger records exact reason and event reference.
+- Tests at exact grace boundary and around snooze/dismiss/reboot/permission cases.
+
+29. DAILY DIGEST AND WEEKLY REVIEW
+- Daily digest/summary.
+- Daily digest time and notification.
+- Daily digest receiver/scheduling.
+- Weekly review notification/flow.
+- Include useful daily/weekly progress and agenda context.
+- User can enable/disable and configure timing.
+- Avoid duplicate digest notifications.
+- Respect quiet hours and notification permissions.
+- Protect Journal content in notifications.
+- No data sent externally by default.
+
+30. NOTIFICATION AND SOUND SETTINGS
+- Global flash enabled.
+- Respect screen-off setting.
+- Notification sound enabled.
+- Notification vibration enabled.
+- Quiet hours enabled.
+- Quiet start hour.
+- Quiet end hour.
+- Per-category reminder settings.
+- Per-item reminder settings.
+- Per-reminder sound/vibration/flash/alarm mode.
+- Notification permission and exact-alarm permission status.
+- Notification test/preview.
+- Clear permission explanations and fallbacks.
+
+31. THREE ANDROID HOME-SCREEN WIDGETS
+A. Mascot widget:
+- 2x2 widget family.
+- Transparent background / face-only mascot.
+- Mood expression.
+- Optional numeric deadline badge.
+- Widget enable/disable.
+- Auto expression or manual expression.
+- Tap behaviour to open relevant Luma screen.
+
+B. Monthly calendar widget:
+- 4x4 widget family.
+- Monthly grid.
+- Previous/next month arrows.
+- Today navigation.
+- Colour-coded event pills inside day cells.
+- Quick-add plus pill.
+- Date selection and app deep link.
+- Correct refresh on date changes.
+
+C. Agenda widget:
+- 4x3 widget family.
+- Scrollable upcoming agenda.
+- College and Personal filter tabs.
+- Quick-add button.
+- Separate College and Personal item rows.
+- Event title, time, location and lecture details as space permits.
+- Tap through to correct item/date.
+- No accidental clipping of important content.
+
+Widget-wide:
+- Widget provider/update lifecycle.
+- Refresh after create/edit/delete/complete.
+- Date rollover.
+- Theme and category colours.
+- Widget configuration for visibility, source, section, colour, text density,
+  labels, date range and available sizes.
+- Reorder/rename/add/remove widget sections where feasible.
+- Removing a widget section never deletes calendar source records.
+- Widgets respect Journal privacy settings.
+- Use Android-supported widget interactions; do not promise unsupported
+  RemoteViews functionality.
+
+32. CUSTOMIZE — MOTIVATIONAL LINES
+- Customize screen is protected by the existing two-step security flow unless
+  the user changes security settings.
+- Lines tab.
+- Built-in vs user's own line mode.
+- Add line.
+- Optional speaker/attribution.
+- Edit line.
+- Delete line.
+- Display list and count.
+- Maximum length and maximum number validation.
+- Empty personal list fallback to built-in lines.
+- Update Home/widget presentation after changes.
+
+33. CUSTOMIZE — POINTS
+- Points tab.
+- View current point values.
+- Edit point override by category/activity.
+- Persist custom point values.
+- Reset to defaults.
+- Point rules centralised with sleep and alarm penalties.
+- Update score/widget calculations after changes.
+- Show effect of changes before applying when history is affected.
+
+34. CUSTOMIZE — NAMES
+- Names tab.
+- Custom names for MainCategory.
+- Custom names for EventCategory.
+- Custom names for ReminderCategoryGroup.
+- Custom names for FreestyleActivityType.
+- Custom names for ReviewCategory.
+- Custom names for DiaryCategory.
+- Persist user-defined labels.
+- Enforce sensible name length and reject blank labels.
+- Keep internal identifiers stable while changing display names.
+
+35. CUSTOMIZE — MASCOT
+- Mascot tab.
+- Edit celebration threshold.
+- Edit happy threshold.
+- Edit neutral threshold.
+- Edit sad threshold.
+- Validate threshold ordering/ranges.
+- Apply updated expression behaviour.
+- Refresh widgets after changes.
+
+36. SETTINGS — APPEARANCE AND DISPLAY
+- Theme: System, Light, Dark.
+- Accent presets:
+  Sage Green, Sky Blue, Soft Lavender, Warm Peach/Terracotta.
+- Colour mix presets:
+  Accent only; Sage + Sky; Cobalt + Sage + Amber; Lavender + Peach;
+  Ocean + Lavender + Coral; Forest + Amber; Ink + Coral; Teal + Sky + Sand;
+  single Sage/Ocean/Lavender/Coral/Slate/Amber; Berry + Gold; Sky + Mint;
+  Sea + Mint + Sun; Plum + Rose + Sand.
+- Category-specific calendar colours.
+- Font scale: Small, Medium, Large.
+- Font style presets:
+  Luma, Serif, Classic sans, Monospace, Handwritten headings, Condensed sans,
+  Light sans, Casual rounded, Small caps, Typewriter.
+- Preview before applying.
+- Accessible contrast and font scaling.
+- Reset appearance settings.
+- Dark theme must be deliberately designed, not colour-inverted.
+
+37. SETTINGS — MASCOT AND WIDGETS
+- Mascot widget enabled.
+- Show deadline number.
+- Automatic expression.
+- Manual expression selection.
+- Widget refresh and display options.
+- Calendar widget and agenda widget settings.
+- Widget preview and available size guidance.
+
+38. SETTINGS — REMINDERS, FLASH AND QUIET HOURS
+- Per-group reminder toggles.
+- Global flash interruption enable.
+- Respect screen-off.
+- Notification sound.
+- Notification vibration.
+- Quiet hours enable.
+- Quiet start/end hour.
+- Daily digest settings.
+- Exact alarm permission status.
+- Overlay permission status.
+- Notification permission status.
+- Test reminder/flash action.
+- Explain Android limitations.
+
+39. SETTINGS — SLEEP MODE
+- Sleep mode card.
+- Sleep target/maximum.
+- Sleep tracking controls.
+- Oversleep point policy.
+- Sleep penalty configuration in central point rules.
+- Sleep status and banner settings.
+- Mascot sleep behaviour.
+- Safe edit/late-log adjustment flow.
+
+40. SETTINGS — PRIVACY LOCKS
+- Existing app lock foundation and PIN-based security.
+- Existing Power PIN protected diary/customization areas.
+- Evolve into two clear independent locks:
+  1. Whole App Lock.
+  2. Private Journal Lock.
+- User may choose separate credentials or explicitly reuse app lock where safe.
+- Biometric unlock where supported.
+- Auto-lock timing.
+- Hide private content from app switcher, notifications, widgets and previews.
+- Protect Diary and optionally Reviews.
+- Protect Customize/Power areas as configured.
+- No raw PIN storage.
+- Rate-limit attempts and protect lock reset/recovery.
+- Alarms must still ring while app/journal is locked.
+- Do not claim encryption unless implemented and verified.
+
+41. SETTINGS — BACKUP AND RESTORE
+- Offline JSON backup export.
+- Storage Access Framework save location.
+- Backup bundle containing calendar events, reminder rules, Freestyle logs,
+  semesters, subjects, timetable lectures, attendance records/history, reviews,
+  mascot daily states, diary entries, series, alarms and outcomes, preferences,
+  custom names, points, quote lines and other user-owned settings.
+- Merge-safe restore.
+- Duplicate-safe merging.
+- Integrity check.
+- Data integrity report.
+- Validate before applying.
+- Show conflicts and counts.
+- Do not overwrite local records silently.
+- Version backup format and support older versions.
+- Do not export PIN secrets.
+- No mandatory cloud backup or account.
+
+42. CRASH REPORTING AND DIAGNOSTICS
+- CrashReporter.
+- Crash report screen/flow.
+- Capture timestamp, app version, Android version, device model and readable
+  error summary.
+- Optional technical stack details.
+- User-controlled copy/export/share.
+- No automatic transmission.
+- Never include private diary/review text, alarm labels or sensitive activity
+  details by default.
+- Diagnostics for notifications, exact alarms, overlay permission, widget
+  update, scheduler and database integrity.
+- Clear user-facing recovery guidance.
+
+43. TIME AND DATE ENGINE
+- Centralised time/date utilities.
+- ISO date storage and locale display.
+- Minutes-from-midnight for timed calendar and diary records.
+- AM/PM default with optional 24-hour format.
+- Date parsing for imports.
+- Daylight-saving/timezone handling.
+- Midnight and overnight boundaries.
+- Consistent date interpretation across calendar, sleep, alarms, attendance,
+  Freestyle, reminders and widgets.
+- User-selectable week start.
+- Avoid device-local date bugs around UTC conversion.
+
+44. IMPORTS AND COVER IMAGE HANDLING
+- College AI import prompt/schema.
+- JSON/CSV/table paste.
+- SAF file picker.
+- AI media import prompt/schema.
+- AI movie import dialog.
+- Validation preview.
+- Duplicate detection.
+- Cover image selection.
+- Cover crop dialog.
+- Persist content URI permissions where supported.
+- Broken/missing image fallback.
+- User controls over imported content.
+- No requirement for an external AI API built into Luma unless separately chosen.
+
+45. ORIGINAL SOURCE-LEVEL DOMAIN RULES
+- Calendar main category determines time mode.
+- Event all-day, Schedule/Task start-end, Reminder single start time.
+- Reminder offsets represented in minutes/hours/days.
+- Reminder defaults grouped by category.
+- Freestyle elapsed-time accumulator must handle ON/PAUSE/OFF correctly.
+- Attendance status history must preserve previous/new status.
+- Attendance unique key per semester + lecture + date.
+- Reviews use soft source references and do not cascade-delete.
+- Diary calendar sync is a short marker only.
+- Series retains season/episode counts.
+- Mascot daily state retains date, expression, progress, completed/total counts
+  and deadline count.
+- Backup/restore is offline and merge-safe.
+- Daily and month scoring must be deterministic and testable.
+
+46. BYTEWISE REMOVAL — PUBLIC LUMA 2.0
+Remove Bytewise as a product integration:
+- Bytewise tab/navigation.
+- Bytewise sync screen and sync diagnostics.
+- Bytewise ContentProvider IPC.
+- Bytewise signature permissions and package queries.
+- Bytewise sync manager/auth/contract.
+- Bytewise curriculum index and bundled curriculum asset.
+- Bytewise completion/sync metadata tables and associated UI/logic.
+- Bytewise reflection reminders and Bytewise-specific settings.
+- Bytewise-specific tests and obsolete assets.
+Keep generic manual learning/study/reading/project logs, reviews, diary, calendar,
+Freestyle, and college features. Do not remove them just because Bytewise used
+to populate related information.
+
+47. NEW BROAD-AUDIENCE PRODUCT IMPROVEMENTS
+- First-run onboarding with optional module selection.
+- Explain what Luma does in plain language.
+- Offer starter presets for calendar categories, reminders, points and sleep.
+- Allow user to skip College, points, mascot, Freestyle, Diary or other modules.
+- Do not assume the user is a student or wants productivity scoring.
+- Offer a simple mode and advanced customisation.
+- In-app search across settings and help.
+- Contextual help and examples.
+- Rulebook with real configured rules and examples.
+- Rulebook deep links into relevant settings.
+- User-configurable notifications and interruptions.
+- User-controlled local data export/import.
+- Accessible empty/error/permission states.
+- Clear privacy policy and no misleading security claims.
+- Responsible advertising only if monetisation is approved: no ads in alarms,
+  lock screens, private Journal, active flash interruptions or critical flows;
+  never send diary/sleep/Freestyle/private calendar content to ad systems.
+- Ads must not make core offline features unusable.
+
+================================================================================
+MANDATORY CUSTOMIZATION MATRIX
+================================================================================
+
+Every reasonable user-facing setting must have a clear owner and a predictable
+effect. Centralise settings by domain and link to them from relevant screens.
+
+At minimum:
+- Calendar: categories, names, colours, icons, week start, time format, visible
+  hour range, default reminders, event defaults.
+- Reminders: offset, unit, notification, flash, sound, vibration, alarm mode,
+  quiet hours, screen-off behaviour.
+- Freestyle: ON/PAUSE/OFF, hourly check-in, activity types, labels, icons,
+  colours, default logging and point contribution.
+- Points: every category/activity rate, positive/negative points, missed alarm
+  deduction, grace period, snooze penalty policy, sleep maximum and per-hour
+  deduction, rounding policy, historical recalculation.
+- Mascot: auto/manual, expression thresholds, deadline badge, visibility,
+  widget visibility and reduced animation.
+- Diary: categories, moods, privacy lock, preview visibility and export.
+- Reviews: categories, tags, rating scale, completion tracking, cover display,
+  privacy lock and import behaviour.
+- College: module enablement, semesters, attendance threshold, cancelled-class
+  policy, timetable, import and marks settings.
+- Alarms: time format, repeat days, label read-aloud, voice/rate, tone, custom
+  audio, vibration, snooze, grace period and missed-alarm policy.
+- Widgets: enabled state, data sources, sections, filters, colours, text size,
+  density, labels, theme, refresh and tap behaviour.
+- Appearance: theme, accent, colour mix, font, font scale, contrast, motion.
+- Privacy: app lock, Journal lock, biometrics, auto-lock and preview hiding.
+- Backup: export, restore, merge, integrity checks and backup version.
+- Quotes: built-in/custom source, line editing, attribution and visibility.
+
+Do not create duplicate settings for the same rule. All point values and point
+penalties must be owned by Customize Points & Rules. Relevant feature screens
+may show a summary and a direct link to that central setting.
+
+================================================================================
+NO-ZIP IMPLEMENTATION INSTRUCTIONS FOR GOOGLE AI STUDIO
+================================================================================
+
+You are being given this prompt and the UI reference image only. The old app's
+source code is NOT attached. Do not ask for it.
+
+Build Luma 2.0 as a complete, working Android application from this standalone
+specification. Do not claim to have copied source code or inspected unavailable
+files. Recreate all listed product capabilities with clean architecture and
+equivalent or improved behaviour.
+
+Before coding, produce:
+1. A feature checklist with every numbered section and every bullet accounted
+   for.
+2. A screen/navigation map.
+3. A data model and relationship plan.
+4. A permissions/background execution plan.
+5. A settings ownership map.
+6. A build/test phase plan.
+7. A list of any requirements that are technically impossible or ambiguous.
+
+Then implement the full application in phases without dropping features:
+- Phase 1: app foundation, navigation, theme, data model, migrations/backup.
+- Phase 2: calendar, categories, event editor, hourly/day view, reminders.
+- Phase 3: Freestyle, flash interruptions, time-use and scoring.
+- Phase 4: sleep tracking, mascot, quotes and dashboard.
+- Phase 5: alarms, alarm outcomes, snooze and missed-alarm points.
+- Phase 6: Diary, Reviews, series and media import.
+- Phase 7: College, attendance, results and AI import.
+- Phase 8: widgets, notifications, digest and diagnostics.
+- Phase 9: privacy locks, onboarding, Rulebook, settings and customisation.
+- Phase 10: polish, accessibility, QA, performance and release build.
+
+The phases are an implementation order, not permission to omit a feature. Each
+phase must end with a feature checklist and tests. Maintain a persistent
+implementation checklist in the project so later work cannot forget features.
+
+Do not make a visual-only prototype. Every visible button, toggle, menu, editor,
+filter, widget action and settings control must work. Use real persistence and
+real Android scheduling APIs. No mock data in production paths.
+
+At the end, report:
+- Every feature implemented.
+- Every feature not implemented and why.
+- Tests run and results.
+- Build status.
+- Permissions and user-facing explanations.
+- Known Android/device limitations.
+- Any remaining manual setup.
+- Confirmation that Bytewise is absent but all generic Luma features remain.
+
+The provided UI reference image is a visual direction reference. Reproduce its
+quality and design language, not its exact text or layout at the expense of
+functionality. Design every screen and state, not just Home.
+
+
+LUMA 2.0 — COMPLETE PRODUCT REDESIGN & PRODUCTION UPGRADE
+Google AI Studio implementation brief
+
+PROJECT IDENTITY
+Product: Luma
+Tagline: Your Life, Together.
+Platform: Android
+Audience: General public — students, professionals, freelancers and anyone who wants to understand and organise their time.
+Monetisation: Responsible advertising, with an optional future ad-free tier.
+Technology: Preserve the existing Kotlin and Jetpack Compose architecture wherever practical.
+
+SOURCE PROJECT
+Use the uploaded existing Luma Android project ZIP as the source of truth. Inspect the complete project before changing anything: Gradle configuration, Kotlin source, Compose screens, navigation, Room database, repositories, ViewModels, scoring engine, time handling, alarms, widgets, permissions, assets and tests.
+
+This is an existing app, not a greenfield project. Do not replace it with a mockup or a newly generated unrelated app. Build working features connected to persistent data.
+
+CORE PRODUCT PRINCIPLES
+1. Professional, minimalist, spacious and consistent UI/UX.
+2. Customisable for different users without making the app complicated.
+3. One source of truth for time, categories, points, scoring, sleep, mascot state, alarms and widget data.
+4. Preserve existing working functionality unless this brief explicitly changes it.
+5. Keep College. Remove Bytewise and its integration safely.
+6. Preserve Calendar, Freestyle, Sleep, Diary, Reviews, alarms and widgets.
+7. No fake functionality, dead buttons, placeholder screens, dummy callbacks or unfinished TODOs.
+8. Never use destructive database migrations as a shortcut.
+9. Historical records must not silently change when users edit current rules or categories.
+10. Compile and test incrementally. Never claim a feature or test is complete unless it is.
+
+PART 1 — BRAND AND VISUAL DESIGN
+
+Create a complete Material 3 design system for the entire app.
+
+Visual direction:
+- Calm, warm, modern and premium.
+- Spacious layouts with clear visual hierarchy.
+- Concise labels and descriptions instead of long paragraphs.
+- Cards only where they improve grouping; avoid nesting every element inside cards.
+- Rounded surfaces, subtle borders and restrained shadows.
+- Purposeful animations and smooth transitions.
+- Readable typography and accessible touch targets.
+
+Explore a fresh colour direction rather than copying existing mockups. Suggested palette:
+- Warm ivory / soft porcelain backgrounds.
+- Deep evergreen or muted teal primary.
+- Dusty blue, soft lilac, muted coral and warm amber as secondary accents.
+- Neutral charcoal text.
+- A matching dark theme using deep ink/charcoal surfaces and accessible accent contrast.
+
+Allow users to select accent palettes. Category colours are independent of the app theme.
+
+Typography:
+- One coherent display/heading family and one body family.
+- Clearly defined weights and sizes.
+- Optional font choices must be genuinely distinct; do not show duplicate fonts under different names.
+- Respect system font scaling.
+
+Support light, dark and system themes. Respect reduced-motion settings. Avoid neon colours, excessive gradients, glassmorphism, heavy shadows, excessive overlays and continuous battery-draining animation.
+
+PART 2 — MASCOT SYSTEM
+
+Remove the current mascot design as the default. Create five original, friendly companion families with distinct silhouettes and personalities. Suggested creative directions:
+- Sprout: soft leaf-inspired creature.
+- Pebble: rounded, comforting creature.
+- Cloud: fluffy gentle creature.
+- Moonlet: crescent-inspired fantasy creature.
+- Mallow: plush rounded creature.
+
+These are starting points, not restrictions. Characters must be original, non-robotic, family-friendly, recognisable at small sizes and suitable for a broad audience. Avoid religious imagery, inappropriate themes and copied copyrighted characters.
+
+Generate actual transparent PNG assets for every mascot in these expressions:
+NEUTRAL, HAPPY, CELEBRATE, SAD, CRYING, SLEEPY, ANGRY, PANIC, SURPRISED, plus useful variations such as peacefully sleeping, waking, disappointed, excited, comforting and confused.
+
+Keep character proportions, framing, scale and visual style consistent between expressions. Do not use emoji or placeholders. Bundle images locally; do not depend on runtime image downloads.
+
+Onboarding must allow mascot selection with expression previews. Users can change mascots in Settings. Use the selected mascot on Home, the mascot widget and relevant progress or sleep cards, but do not force it onto every screen.
+
+Mascot rules:
+- Keep daily and month-to-date score influence.
+- Default combined score = average of available daily and month-to-date percentages. If only one exists, use that one; if neither exists, show neutral.
+- Expression and numerical score are separate. Context can change expression without secretly changing the score.
+- Do not make the mascot happy merely because one task is checked.
+- Do not make it angry over ordinary personal activities.
+- Preserve configurable panic/deadline behaviour and actual numerical deadline indicators on the head.
+- A default critical deadline warning window may be three days, but it must be configurable.
+- Indicator numbers must be accurate counts and may be disabled.
+
+Create a dedicated Mascot settings category for mascot selection, expression thresholds, sleep behaviour, deadline/panic conditions, numerical indicators and optional influence from attendance, overdue tasks, ignored alarms or explicitly tracked incomplete review activities.
+
+PART 3 — UNIVERSAL CATEGORIES AND POINTS
+
+Create a complete Categories & Points system.
+
+Users can:
+- Add, edit, archive, restore, reorder and safely delete main categories.
+- Add nested subcategories (use a practical depth limit if needed).
+- Edit names, icons, colours and point values.
+- Set different point rates for planned and unplanned activities.
+- Set positive or negative point adjustments where appropriate.
+- Reassign historical records safely when deleting categories.
+
+Initial examples only:
+STUDY → College, Self-study, Assignments, Online courses
+HEALTH → Exercise, Walking, Personal care
+ENTERTAINMENT → Movies, Series, Gaming, Social media
+PERSONAL → Reading, Family, Hobbies
+
+Do not hardcode these as mandatory categories.
+
+Activity entry should support main category, subcategory, planned/unplanned, date, start time, end time or duration, optional notes, completion state and optional point override. Keep quick logging simple.
+
+Historical records must preserve the category name/colour and point rate that applied when recorded, or use an equivalent safe snapshot/reference model. Renaming or editing a category must not rewrite history. Deleting a category must never cascade-delete activity records.
+
+PART 4 — THREE-HOUR SCORING ENGINE
+
+Preserve the eight daily three-hour blocks:
+12 AM–3 AM
+3 AM–6 AM
+6 AM–9 AM
+9 AM–12 PM
+12 PM–3 PM
+3 PM–6 PM
+6 PM–9 PM
+9 PM–12 AM
+
+Each block has a maximum of 100 points.
+
+Daily percentage is the average of blocks that have started, including the current partial block. Future blocks are excluded from the denominator and are not treated as zero.
+
+Example: 80, 70, 90, 60 in the first four started blocks = 75%. Do not divide by eight.
+
+Use one authoritative scoring engine. For each block:
+- Apply eligible sleep contribution.
+- Add eligible activity contributions.
+- Apply configured bonuses and deductions.
+- Enforce the 100-point maximum and defined minimum.
+- Count each minute only once.
+- Split activities correctly across block boundaries.
+- Count only elapsed minutes in the current block.
+- Do not allow future logs to increase current progress.
+- Resolve overlapping activities deterministically and transparently.
+
+Show a breakdown: starting points, sleep contribution, planned activity contribution, unplanned activity contribution, bonuses, deductions and final score.
+
+Monthly score must be an average of eligible daily scores from the start of the user's tracking period in that month through today. Exclude future dates. Clearly distinguish percentage from cumulative points.
+
+Do not silently alter historical scores when a category or rule is edited. If historical recalculation is offered, make it explicit, preview the effect and request confirmation.
+
+PART 5 — SLEEP
+
+Preserve and improve sleep logs:
+- Add, edit and delete logs.
+- Bedtime and wake time.
+- Correct overnight and cross-date handling.
+- Duration and history.
+- Sleep target and trends.
+
+Users configure:
+- Sleep target.
+- Maximum acceptable sleep duration.
+- Sleep-related points/contribution.
+- Oversleep deduction per hour.
+- Whether deductions are enabled.
+- Maximum deduction.
+- Mascot angry threshold.
+
+Keep the current Luma default maximum acceptable sleep of eight hours unless the user changes it. Do not invent an undocumented existing deduction rate. Apply deductions only to time beyond the configured threshold and ensure recalculation cannot apply deductions more than once.
+
+While asleep, show the peaceful SLEEPY expression. After the configured threshold, use the configured angry behaviour. Return to normal behaviour after waking.
+
+Home sleep card should show last sleep duration, target, progress, bedtime/wake time and an Add Sleep action.
+
+PART 6 — FREESTYLE
+
+Preserve ON, PAUSE and OFF states, start/stop times, duration, logs, categories, notes, editing and deletion.
+
+Default categories may include studying, reading, movies, TV, social media, gaming, exercise, other, doomscrolling and did nothing. Users can create their own.
+
+Freestyle uses the same category and points engine, including planned/unplanned rates where applicable. Prevent duplicate time counting between Freestyle and manual activity logs.
+
+Hourly check-ins are optional and must only operate when Freestyle is enabled and the feature is active. Respect Android background execution and notification restrictions.
+
+Do not monitor Instagram, Reels, browsers or other applications automatically. No covert monitoring.
+
+PART 7 — CALENDAR
+
+Preserve the existing Calendar data model and functionality. Redesign month, week, day and agenda views. Retain tasks, events, routines, deadlines, reminders, completion states and category colours.
+
+Keep event creation/editing functional. Use universal categories where appropriate. Personal and College items must remain distinguishable. Use the central timezone/date system.
+
+PART 8 — COLLEGE
+
+Keep the existing College section and all working capabilities:
+- Semesters and subjects.
+- Timetable and lectures.
+- Attendance, including pending.
+- Assignments and exams.
+- Results, internal marks and bonus marks.
+- AI-assisted import.
+- Semester management.
+- College reminders and widgets.
+
+Preserve existing attendance and mark calculation rules. Pending lectures are neither attended nor absent. Future lectures are excluded. Handle holidays and cancelled lectures correctly.
+
+Harden import parsing against malformed AI-generated input. Show an import preview before committing. Prevent duplicate subjects and timetable entries. Preserve existing semester data during migration. Use the new design system without removing specialised College functionality.
+
+PART 9 — JOURNAL: DIARY AND REVIEWS
+
+Create one main navigation destination called JOURNAL with two distinct sub-tabs:
+1. Diary
+2. Reviews
+
+Do not merge their underlying data or behaviour.
+
+Diary retains dated entries, title, content, mood, tags, editing, deletion, search and history. Use a concise timeline with expandable previews, not long paragraphs on the main screen.
+
+Reviews retain movies, series, books, games, study materials and other review types. Preserve ratings, written reviews, good things, bad things, history, search, filtering, media cover images, series seasons and episode tracking/ratings.
+
+Deleting a task must not delete its independent review. Personal tasks must not automatically become failed reviews. Optional completion tracking may be used for explicitly review-related activities.
+
+Keep existing reviews viewable offline.
+
+PART 10 — ALARMS
+
+Upgrade the alarm experience with the essential usability of a modern clock app, without copying proprietary branding or assets.
+
+Support time, AM/PM or 24-hour display, repeat days, label, enable/disable, vibration, sound selection, custom audio, snooze, dismiss, edit and delete.
+
+Alarm modes:
+- Read label aloud using Android text-to-speech.
+- Vibrate only.
+- Sound only.
+- Sound and vibration.
+- Custom audio.
+
+Preserve existing alarm points. Allow points, duration, reward/deduction configuration and recording of outcomes. Prevent duplicate scoring when alarms repeat, reschedule or trigger again.
+
+Provide a large readable clock, clear alarm time, snooze/dismiss actions, next alarm and repeat-day indicators.
+
+Use Android AlarmManager correctly. Handle exact-alarm permissions, reboot, process termination, timezone changes, manual clock changes and permission revocation. Never claim an alarm is guaranteed if Android restrictions prevent it. Explain permission needs and provide graceful fallback.
+
+PART 11 — TIMEZONE AND TIME FORMAT
+
+Create one central time-handling system using appropriate Android/Java time APIs.
+
+Support device timezone, timezone changes, daylight-saving changes, optional manual timezone, correct date boundaries, overnight sleep, alarm rescheduling and consistent calendar dates.
+
+Store timestamps and local calendar dates with appropriate timezone-aware representations. Do not use ambiguous local-time strings as the only source of truth.
+
+Provide 12-hour AM/PM and optional 24-hour format. Default to device locale or onboarding selection. Apply consistently across Calendar, College, Alarms, Sleep, activity logs, widgets and notifications. Support regional date formats; do not hardcode a country.
+
+PART 12 — HOME DASHBOARD
+
+Home should be a modular, customisable dashboard:
+- Mascot companion card.
+- Today's circular progress.
+- Month-to-date circular progress.
+- Three-hour block overview.
+- Upcoming deadlines (horizontally scrollable).
+- Freestyle card.
+- Sleep card.
+- Today's activities.
+- Daily motivation line.
+
+Keep the existing circular progress concept. Allow users to reorder or hide appropriate dashboard sections. Do not show greetings using the user's name. Keep Home immediately understandable and uncluttered.
+
+PART 13 — FIRST-LAUNCH ONBOARDING
+
+Create a polished, sequential, friendly onboarding flow. Avoid overwhelming users or asking for permissions too early.
+
+Suggested sequence:
+1. Welcome: “Luma — Your Life, Together.”
+2. Privacy and data explanation.
+3. Theme, accent colour, time format, timezone preference and week start.
+4. Mascot selection.
+5. Default category template and category customisation.
+6. Three-hour points system explanation with a clear example.
+7. Sleep target and oversleep preferences.
+8. Basic Rules introduction and Rulebook access (see Part 14).
+9. Optional permissions, requested only when needed.
+10. Setup summary and finish.
+
+No mandatory account creation.
+
+Privacy copy must be factual and match implementation. Suggested wording:
+“Your personal life data deserves privacy. Luma is designed to keep your personal records under your control. Your activities, diary entries, sleep logs and personal settings are stored locally by default. You decide whether to export, back up or share your information. Optional online services and advertising, where enabled, are explained separately.”
+
+Do not claim encryption, secure cloud storage, zero tracking or complete privacy unless verified by implementation.
+
+PART 14 — RULES, BASIC RULES AND RULEBOOK (IMPORTANT)
+
+Build a dedicated RULES & RULEBOOK experience. This is not merely a list of settings toggles.
+
+A. FIRST-TIME SETUP EXPERIENCE
+
+During onboarding, after the user has chosen basic preferences and categories, introduce the rules step.
+
+The user should see a clean, step-by-step screen titled “How Luma Works” or “Your Basic Rules”.
+
+First show the default basic rules in plain language, for example:
+- Each day is divided into eight three-hour blocks.
+- Each block has a maximum of 100 points.
+- Today's average includes only blocks that have started; future blocks do not lower the score.
+- Activities earn points according to their category and planned/unplanned settings.
+- Sleep contributes according to the user's sleep settings.
+- Oversleep deductions apply only if enabled and configured.
+- The mascot responds to progress and configured conditions; its expression is not itself a score.
+- Freestyle logs count according to the user's chosen categories and point settings.
+- College attendance and personal activities follow their own relevant rules.
+- Historical records are preserved when settings change unless the user explicitly requests recalculation.
+
+These are example default rules. Inspect the existing app's real rules and preserve their actual behaviour. Do not invent or contradict formulas.
+
+Show a short note prominently:
+“These are Luma's basic rules. You can adjust them to suit your routine at any time in Settings.”
+
+Provide two clear actions:
+- “Continue with these rules”
+- “Customise rules”
+
+Also show a visible “Open Rulebook” button. It must open the full Rulebook page, not a dead link or placeholder.
+
+B. RULEBOOK PAGE
+
+Create a dedicated, readable Rulebook screen accessible:
+- During onboarding.
+- From Settings → Rules & Rulebook.
+- From contextual help where relevant.
+
+The Rulebook is an explanatory reference, not just a settings page.
+
+Organise it into chapters/expandable sections:
+1. How Luma works.
+2. Daily three-hour blocks.
+3. How points are earned.
+4. Planned and unplanned activities.
+5. Main categories and subcategories.
+6. Sleep and oversleep rules.
+7. Freestyle.
+8. Daily and monthly progress.
+9. Mascot expressions, sleepiness and panic.
+10. Deadlines and numerical indicators.
+11. College and attendance.
+12. Alarms and alarm points.
+13. Widgets and displayed information.
+14. Historical records and rule changes.
+15. Privacy, local data and backups.
+
+Each chapter should contain:
+- A concise explanation.
+- The actual current rule.
+- A practical example where useful.
+- A link to the relevant setting when editable.
+
+Use simple language, compact cards, diagrams or examples where they clarify. Do not fill the page with walls of text.
+
+C. RULE CUSTOMISATION
+
+Users can edit, disable, restore or reset applicable rules.
+
+Each editable rule should show:
+- Rule name.
+- Plain-language explanation.
+- Current value or state.
+- Enabled/disabled state where appropriate.
+- Edit action.
+- Reset to default.
+- Relevant Rulebook explanation.
+
+Group rules by purpose:
+- Scoring.
+- Sleep.
+- Mascot.
+- Deadlines.
+- Freestyle.
+- Calendar and reminders.
+- College.
+- Alarms.
+- Widgets.
+
+Do not allow deleting essential system invariants that would make scoring or data invalid. Clearly distinguish fixed system behaviour from user-configurable rules.
+
+When a rule changes:
+- Explain what will change.
+- State whether it affects future activity only or historical calculations.
+- Preserve history by default.
+- Offer explicit historical recalculation only where safe.
+- Preview the impact and ask for confirmation before large-scale changes.
+
+The Rulebook must always describe the user's current configuration accurately. Do not let static help text contradict their customised rules.
+
+PART 15 — MOTIVATION LINES
+
+Include 5–10 original short lines for new users:
+- Small steps still move you forward.
+- Progress is built one day at a time.
+- Begin where you are.
+- Consistency matters more than perfection.
+- Make today count.
+- Rest is part of progress.
+- You can always begin again.
+- Focus on the next step.
+- Your pace is still progress.
+- A better day can start now.
+
+Users can add, edit, delete, disable and rotate their own lines. Explain during onboarding that they can add more later. Do not imply motivational lines are scientific advice or guarantees.
+
+PART 16 — WIDGETS AND WIDGET SETTINGS (IMPORTANT)
+
+Create a complete Widget Settings category inside Settings. Do not hide widget configuration in a generic miscellaneous screen.
+
+Provide an overview of available widgets with preview cards and configuration actions.
+
+A. AGENDA WIDGET SETTINGS
+Current agenda widget has Personal and College sections. Make the sections configurable.
+
+Users can:
+- Rename sections.
+- Add new sections.
+- Delete sections.
+- Reorder sections.
+- Change colours.
+- Choose which real data sources each section displays.
+- Configure displayed details.
+- Choose compact or expanded layout.
+- Configure task counts, event icons and relevant metadata.
+
+Examples: Personal, College, Work, Family, Projects.
+
+College section must remain connected to actual College data. Removing or renaming a widget section must never delete source events or College records.
+
+B. CALENDAR WIDGET SETTINGS
+Allow configuration of:
+- Calendar view/layout.
+- Visible categories.
+- Category colours.
+- Task and event indicators.
+- Today highlighting.
+- Text density where supported.
+- Light/dark appearance.
+
+C. MASCOT WIDGET SETTINGS
+Allow:
+- Selected mascot and expression.
+- Progress display.
+- Numerical deadline indicator.
+- Background/transparency where supported.
+- Light/dark appearance.
+- Widget size/layout options supported by Android.
+
+D. GENERAL WIDGET SETTINGS
+Provide:
+- Widget previews.
+- Refresh/update information.
+- Reset widget configuration.
+- Help for adding/resizing widgets from the Android launcher.
+- Per-widget settings where supported.
+
+All widgets must read from the same authoritative database and scoring engine as the app. Avoid unnecessary background work and respect Android widget update limits. Changes should refresh widgets appropriately.
+
+PART 17 — SETTINGS INFORMATION ARCHITECTURE (IMPORTANT)
+
+Settings must be organised into clear purpose-based categories. Do NOT cram ten unrelated settings into one long screen or a single miscellaneous section.
+
+Create a Settings landing page with:
+- Search settings.
+- Clear category cards/rows.
+- Short descriptions.
+- Relevant icons.
+- A clear hierarchy.
+- Current-value summaries where useful.
+
+Use separate screens for each category. Each category should contain only settings that belong together.
+
+Required Settings categories:
+
+1. APPEARANCE & DISPLAY
+   - Light/dark/system theme.
+   - Accent palette.
+   - Font family.
+   - Font size.
+   - Display preferences.
+   - Animation preference.
+   - Reduced motion.
+
+2. MASCOT & COMPANION
+   - Mascot selection.
+   - Expression previews.
+   - Expression thresholds.
+   - Sleep expression.
+   - Angry threshold.
+   - Panic conditions.
+   - Deadline indicator and number.
+   - Optional score/context influences.
+
+3. CATEGORIES & POINTS
+   - Main categories.
+   - Subcategories.
+   - Names, icons and colours.
+   - Planned point rates.
+   - Unplanned point rates.
+   - Category order.
+   - Archive, restore and safe deletion.
+
+4. SCORING & DAILY PROGRESS
+   - Three-hour block explanation.
+   - Block maximum.
+   - Scoring preferences that are genuinely configurable.
+   - Daily/monthly calculation explanation.
+   - Historical recalculation controls where safe.
+
+5. SLEEP & REST
+   - Sleep target.
+   - Maximum sleep.
+   - Sleep contribution.
+   - Oversleep deduction.
+   - Angry threshold.
+   - Sleep log preferences.
+
+6. FREESTYLE
+   - Freestyle categories.
+   - Check-in preferences.
+   - Hourly reminders.
+   - Freestyle point settings.
+   - Pause/stop behaviour.
+
+7. CALENDAR & TIME
+   - Time format.
+   - Timezone.
+   - Date format.
+   - Week start.
+   - Calendar display.
+   - Default view.
+   - Reminder defaults.
+
+8. COLLEGE
+   - Semester preferences.
+   - Attendance display.
+   - Import preferences.
+   - College notification preferences.
+   - Relevant College configuration.
+
+9. JOURNAL & REVIEWS
+   - Diary preferences.
+   - Review categories.
+   - Rating preferences.
+   - Media display.
+   - Journal privacy/display options.
+
+10. ALARMS & NOTIFICATIONS
+    - Alarm sound and vibration defaults.
+    - Read-label preference.
+    - Snooze defaults.
+    - Notification categories.
+    - Permission status and help.
+
+11. WIDGETS
+    - Agenda widget sections.
+    - Calendar widget.
+    - Mascot widget.
+    - Preview and layout.
+    - Refresh/help/reset.
+
+12. RULES & RULEBOOK
+    - Basic rules.
+    - Custom rules.
+    - Rulebook access.
+    - Reset applicable rules.
+    - Rule change history where appropriate.
+
+13. PRIVACY & DATA
+    - Local data explanation.
+    - Export/import.
+    - Backup/restore.
+    - Clear data with confirmation.
+    - Privacy policy.
+    - Advertising preferences and consent.
+
+14. HELP & ACCESSIBILITY
+    - Android permission guide.
+    - Restricted settings instructions where genuinely needed.
+    - Accessibility options.
+    - Troubleshooting.
+    - Support and feedback.
+
+15. ABOUT LUMA
+    - Version/build.
+    - Licences.
+    - Acknowledgements.
+    - Contact/support.
+
+Do not force every category to contain an arbitrary number of settings. Use separate subpages, concise controls, contextual explanations and sensible grouping. A search result should open the exact relevant setting.
+
+PART 18 — ANDROID PERMISSIONS AND RESTRICTED SETTINGS HELP
+
+If overlay functionality is retained, explain why it is needed, show a preview, open the appropriate Android settings screen, detect permission status and provide fallback when denied.
+
+Explain that overlay permission and restricted-settings approval are different Android mechanisms.
+
+Only when Android blocks a genuinely required sensitive permission, explain the documented route:
+Settings → Apps → Luma → three-dot More menu → Allow restricted settings → confirm.
+
+Exact wording and availability vary by Android version and manufacturer.
+
+Do not ask users to enable restricted settings unnecessarily. Do not request Accessibility permission unless a real, clearly explained feature requires it. Never use Accessibility to secretly monitor other apps or collect information. Never tell users to disable Android security protections.
+
+PART 19 — RESPONSIBLE ADVERTISING
+
+Prepare a separate advertising architecture for future Google Mobile Ads integration.
+
+Potential placements:
+- Small banner on appropriate non-critical screens.
+- Clearly labelled native ad between content sections.
+- Optional rewarded ad for a user-selected benefit, if appropriate.
+
+Never show ads:
+- During an active alarm or ringing screen.
+- Over critical permission screens.
+- Inside private diary content.
+- In the middle of task completion.
+- As misleading buttons.
+- As unexpected full-screen interruptions.
+
+Use test ad IDs in development and separate test/production configuration. Do not hardcode credentials. Respect regional consent and privacy requirements. Provide non-personalised options where required. Never send diary entries, sleep records, personal activities or private notes to ad systems. Keep core app features functional offline.
+
+PART 20 — PRIVACY, BACKUP AND DATA
+
+Local-first by default. No mandatory account. Keep personal data local unless the user explicitly chooses an optional service requiring otherwise.
+
+Provide export, import, backup, restore, validation, duplicate detection, corrupted-backup handling and clear-data confirmation.
+
+If encryption is implemented, use established Android cryptographic APIs and key management. Never invent cryptography or claim encryption if not implemented. Failed imports must never silently delete existing data.
+
+PART 21 — ARCHITECTURE AND DATABASE
+
+Audit and maintain a clean separation:
+- UI/Compose.
+- ViewModels.
+- Domain/use cases.
+- Repositories.
+- Room persistence.
+- Preferences.
+- Scoring engine.
+- Time engine.
+- Mascot engine.
+- Alarm scheduler.
+- Widget updates.
+
+Exactly one authoritative implementation for timezone/date conversion, activity categorisation, points, block averages, sleep contribution/deductions, mascot score/expression, alarm scheduling and widget data.
+
+Do not put complex business logic in Compose screens. Do not let widgets and screens independently calculate scores.
+
+Use versioned Room migrations. Never use destructive migration as a shortcut. Preserve calendar events, College records, attendance, reviews, series, diary, sleep, Freestyle, alarms, outcomes, score history and settings.
+
+Remove Bytewise-specific tables/integrations only through an intentional migration. Preserve generic historical activity where appropriate without retaining Bytewise as a feature.
+
+PART 22 — REMOVE BYTEWISE
+
+Remove Bytewise navigation, screens, UI, sync integration, content dependencies, widget references, background jobs, unnecessary permissions, assets and imports. Audit references before deleting files. Do not remove shared scoring/productivity/calendar functionality. No dead destinations or empty buttons. College remains fully functional.
+
+PART 23 — PERFORMANCE AND ACCESSIBILITY
+
+No main-thread database operations, unnecessary recompositions, continuous polling, excessive widget refreshes, duplicate alarms/notifications, memory leaks, unhandled exceptions or duplicate writes.
+
+Use efficient image loading, coroutine cancellation and lifecycle-aware work.
+
+Support screen readers, colour contrast, scalable text, touch targets, reduced motion, focus states and accessible dialogs. Never show raw stack traces to ordinary users.
+
+PART 24 — TESTING
+
+Add and run tests for:
+
+Scoring:
+- All eight blocks.
+- First/current/future blocks.
+- Partial blocks.
+- Midnight transitions.
+- Boundary-crossing activities.
+- Planned/unplanned points.
+- Negative adjustments.
+- Category edits.
+- Overlapping activities.
+- Sleep contribution/deduction.
+- Maximum block score.
+- Empty days and monthly averages.
+
+Mascot:
+- All thresholds.
+- Sleepy/angry/panic states.
+- Deadline counts.
+- Custom rules.
+- Missing scores.
+
+Time:
+- AM/PM and 24-hour.
+- Timezone changes.
+- Daylight-saving.
+- Overnight sleep.
+- Midnight/date changes.
+
+Database:
+- Previous-version migrations.
+- Backup restore.
+- Duplicate records.
+- Category deletion.
+- Historical records.
+- Import failures.
+
+Alarms:
+- Scheduling/cancellation/repeat.
+- Reboot.
+- Permission denial/revocation.
+- Timezone change.
+- Custom audio.
+- Vibration.
+- Text-to-speech.
+- Duplicate triggering.
+
+UI:
+- First launch/onboarding.
+- Rulebook.
+- Settings categories and search.
+- Navigation.
+- Empty states.
+- Category editing.
+- Journal sub-tabs.
+- College.
+- Widgets.
+- Dark mode.
+
+Run Gradle tests, lint, debug build and release build. Verify migrations, manifest, permissions, navigation, resources and assets. Do not claim tests passed unless executed.
+
+PART 25 — IMPLEMENTATION ORDER
+
+Do not attempt a superficial one-shot rewrite.
+
+Phase 1: Audit, architecture map, Bytewise removal plan, database audit, migrations, category data model, central time system and scoring engine.
+
+Phase 2: Mascot assets, mascot selection/expressions, rules model, sleep configuration, planned/unplanned points.
+
+Phase 3: Design system, Home, Calendar, Categories & Points, Journal and Settings information architecture.
+
+Phase 4: Freestyle, Sleep, College, alarms, widgets, onboarding, Basic Rules and Rulebook.
+
+Phase 5: Privacy/data management, advertising architecture, permissions guide, accessibility, performance and automated tests.
+
+After each phase, compile, run relevant tests, fix regressions and verify existing features. Do not build new features on top of known broken functionality.
+
+PART 26 — FINAL ACCEPTANCE CRITERIA
+
+The finished app must:
+- Launch and complete onboarding.
+- Explain the real default rules before the user enters the app.
+- Offer an editable Basic Rules step and a working Rulebook page.
+- Keep the Rulebook accurate after user customisation.
+- Have clearly separated, category-wise Settings screens.
+- Have a dedicated and functional Widget Settings category.
+- Allow agenda sections to be renamed, added, deleted and reordered without deleting source records.
+- Allow custom main categories and subcategories.
+- Support planned and unplanned point rates.
+- Correctly calculate started three-hour blocks without future blocks in the denominator.
+- Preserve sleep and Freestyle behaviour.
+- Preserve College, Calendar and Reviews.
+- Remove Bytewise cleanly.
+- Use one consistent timezone and time format.
+- Provide working alarms subject to Android permissions.
+- Preserve existing user data through migrations.
+- Work offline for core features.
+- Have no dead buttons, placeholder screens or fake data.
+- Pass the tests and builds that are reported as completed.
+
+Deliver a concise implementation report:
+- Features implemented.
+- Files changed.
+- Database migrations.
+- Permissions added/changed.
+- Tests executed and results.
+- Debug/release build result.
+- Known limitations and unresolved issues.
+
+FINAL PRODUCT STANDARD
+Luma must feel like a finished, trustworthy, flexible life-management companion for a broad audience. Prioritise reliability, clarity, privacy and consistency over adding features. Build the actual working Android application, not just its appearance.
+
+ADDENDUM — MANDATORY PRODUCT RULES AND DESIGN DIRECTION (OVERRIDES ANY CONFLICTING EARLIER WORDING)
+
+A. DRIBBBLE-INSPIRED VISUAL DIRECTION
+
+The visual reference requested by the product owner is polished, editorial, high-quality mobile product design of the kind commonly showcased on Dribbble. Treat Dribbble as a visual quality/style reference, not as permission to copy a specific designer's screen, brand, illustration, or proprietary asset.
+
+Create a distinctive Luma design language:
+- Premium, calm, friendly and contemporary.
+- Strong composition and generous whitespace.
+- Carefully aligned cards, clear typography hierarchy, restrained iconography and purposeful visual rhythm.
+- Soft warm off-white / porcelain base with deep forest or eucalyptus green as the anchor.
+- Secondary accents: muted periwinkle/blue, dusty lavender, pale apricot/coral and warm sand.
+- Use colour as a functional signal, not as a full-screen overlay or decorative gradient.
+- Prefer subtle tonal surfaces, thin borders, gentle depth and selective soft shadows.
+- Use large but controlled headings, concise labels, clear numeric data and readable charts.
+- Use a consistent grid, spacing scale, corner-radius scale, icon family and typography system.
+- Use tasteful micro-interactions and transitions; animations must be short, interruptible and respect reduced-motion settings.
+- Avoid generic dashboard templates, overcrowded cards, tiny text, excessive pill chips, giant gradients, glassmorphism, neon colours, random font combinations and decorative elements that reduce clarity.
+
+Design the actual application screens, not just a moodboard. Create a cohesive set of screens:
+1. Welcome / onboarding.
+2. Home dashboard with mascot, circular daily and monthly progress, current three-hour block, upcoming deadlines, sleep and Freestyle.
+3. Category and subcategory manager.
+4. Activity logging, planned/unplanned selector and point preview.
+5. Sleep log and sleep rules.
+6. Alarm list, create/edit alarm and ringing screen.
+7. Rules onboarding and Rulebook.
+8. Settings landing page with category-wise navigation.
+9. Customize Points & Rules screen.
+10. Widget settings and agenda section editor.
+11. Journal with separate Diary and Reviews tabs.
+12. College dashboard.
+13. Two independent privacy-lock setup and unlock screens.
+
+Use consistent visual language across all screens. The UI must remain functional, accessible and performant; never sacrifice usability for visual decoration.
+
+B. CENTRAL CUSTOMIZE / POINTS & RULES SETTINGS
+
+Create a prominent Settings category named “Customize Points & Rules” (or “Points & Rules”) as the single discoverable control centre for all user-adjustable point values and scoring rules.
+
+Do not scatter point values across unrelated settings screens. Related screens may show a short summary and a deep link to the central control. The central screen must group settings into clear sections:
+- Activity categories and subcategories.
+- Planned activity points.
+- Unplanned activity points.
+- Three-hour block scoring.
+- Sleep contribution and oversleep deductions.
+- Missed-alarm deductions.
+- Optional alarm completion/reward points.
+- Freestyle points.
+- Optional College/attendance points if the product supports them.
+- Other enabled bonuses and deductions.
+
+Each setting must show its current value, a concise explanation, an edit control, a reset-to-default action and an example of its effect where useful. Provide a preview before saving consequential changes. Use validation to prevent impossible or contradictory values.
+
+The user must be able to customise point names/labels where appropriate, values, category colours and point rules. Keep system invariants (such as the maximum score per block and no future blocks in the denominator) protected unless a safe, fully tested alternative is explicitly designed.
+
+Maintain a clear distinction between:
+- Point values assigned to activities.
+- A block's final score.
+- A missed-alarm penalty.
+- A sleep overshoot penalty.
+- Daily/monthly percentages.
+
+Never double-deduct or double-award points. Every point transaction must have a unique source/reference and idempotent application logic. Show a transparent points history/ledger so users can understand why a score changed.
+
+C. MISSED ALARM PENALTY — EXACT REQUIRED BEHAVIOUR
+
+Add a configurable missed-alarm penalty system.
+
+Default behaviour:
+1. The alarm rings at its scheduled time.
+2. If the user has not dismissed or completed the alarm, allow a five-minute grace period after the scheduled alarm time.
+3. Only after that five-minute grace period has elapsed should the missed-alarm deduction be applied.
+4. The default deduction amount must be configurable in Customize Points & Rules.
+5. The user can disable missed-alarm deductions or set the deduction to zero.
+6. The user can configure the grace period if the product owner allows this setting; default is five minutes.
+7. The alarm must clearly display its label, scheduled time, current grace state and the applicable penalty before/after ringing where appropriate.
+8. If the user dismisses the alarm within the grace period, no missed-alarm penalty is applied.
+9. Snooze must be treated as an explicit alarm action and must not accidentally trigger a missed penalty while the alarm is legitimately snoozed. Define and test the exact policy for the final snooze deadline.
+10. If Android delays delivery, the app process is killed, the device reboots or exact-alarm permission is unavailable, do not falsely claim that the user deliberately missed the alarm. Record delivery uncertainty and apply a penalty only when the app can establish that the alarm was delivered and the grace policy was genuinely violated.
+11. Repeated alarms, rescheduling, timezone changes and duplicate receiver delivery must never apply the same penalty twice.
+12. The user can inspect the missed-alarm entry in the points ledger and see the alarm reference, time, grace period and deduction.
+13. Editing or deleting an alarm must not silently erase a historical penalty. Provide a transparent correction/refund mechanism if a penalty was applied incorrectly.
+
+The ringing screen must be reliable and uncluttered. No advertisements on alarm, snooze, dismiss or penalty screens.
+
+D. SLEEP OVERSHOOT PENALTY — EXACT REQUIRED BEHAVIOUR
+
+Sleep rules must be configurable in Customize Points & Rules and in the Sleep screen via a deep link.
+
+Default:
+- Maximum sleep allowance: eight hours, unless changed by the user.
+- Oversleep deduction: two points per completed hour beyond the configured maximum.
+- The user can configure the maximum sleep duration.
+- The user can configure the points deducted per extra hour.
+- The user can disable the deduction.
+- Show a clear preview/example before saving.
+
+Example: if the maximum is 8 hours and the recorded sleep is 10 hours 20 minutes, deduct for two completed extra hours only (4 points) unless the user explicitly selects a different rounding policy. Default rounding policy must be “completed extra hours”, not rounding every partial hour up. Make the rounding policy visible and configurable only if implemented safely.
+
+Do not begin applying a final sleep penalty while the user may still be asleep and the sleep session is open or incomplete. Present it as provisional until a wake time/end is recorded or the session is explicitly closed.
+
+If a user adds or edits a sleep log after an automatic oversleep deduction:
+1. Show a warning before saving: “This sleep log will change the sleep duration and may change or reverse an oversleep deduction already applied. Continue?”
+2. Preview the old and new duration and the exact point adjustment.
+3. Require explicit confirmation.
+4. Recalculate the sleep penalty from the authoritative sleep record.
+5. Reverse or adjust the previous sleep penalty transaction rather than adding a second penalty.
+6. Keep an audit/history entry showing the correction and reason.
+7. Never silently overwrite a sleep log or silently change points.
+8. If the log overlaps another sleep log, show a conflict warning and require the user to resolve it.
+9. Preserve the original record in history/audit where appropriate.
+
+A sleep log correction must be able to reverse an incorrect oversleep deduction. The points ledger must never show both the old and corrected deduction as if both still apply.
+
+Mascot behaviour:
+- During an active sleep session, use the peaceful sleepy expression.
+- When a confirmed sleep duration exceeds the configured maximum, the mascot may use the configured disappointed/angry expression.
+- Do not show an angry state based on an incomplete or uncertain sleep session.
+- Expression thresholds are configurable separately from the point deduction.
+- A mascot expression must never itself create a points transaction.
+
+E. TWO INDEPENDENT PRIVACY LOCKS — REQUIRED
+
+Implement two distinct, independently configurable privacy locks. They must have clear names and separate settings; do not confuse them with Android permission prompts.
+
+LOCK 1 — APP LOCK
+- Optional whole-app lock.
+- PIN/passcode and biometric unlock where supported by Android.
+- Configurable lock timing: immediately, after a short inactivity period, or when reopening the app.
+- Secure PIN storage using appropriate platform-backed security practices; never store a plain-text PIN.
+- Recovery flow must not expose private data. Explain recovery limitations honestly.
+- Avoid locking the user out of alarms or critical system functions.
+
+LOCK 2 — PRIVATE JOURNAL LOCK
+- Independent lock for the Journal's private Diary content (and optionally user-selected sensitive Journal areas).
+- User can choose whether Reviews are included, separately from Diary.
+- Can use a separate PIN or reuse the App Lock credential only if the user explicitly chooses.
+- Biometric unlock where supported.
+- Auto-lock when leaving the protected section or after configured inactivity.
+- Hide private content in app switcher previews and notifications where applicable.
+- Search results, widgets, notifications and recent-content previews must not leak locked content.
+- The lock must not delete, encrypt incorrectly, corrupt or make records inaccessible after app updates.
+
+Both locks:
+- Must be optional and clearly explained.
+- Must have separate enable/disable controls and lock status.
+- Must not be represented as encryption unless actual data-at-rest encryption is implemented and tested.
+- Use Android Keystore/biometric APIs appropriately.
+- Rate-limit PIN attempts and avoid revealing whether a PIN guess was close.
+- Provide a clear recovery explanation before enabling.
+- Never request Accessibility permission for these locks.
+- Do not block alarm delivery, emergency actions or Android system operations.
+- Test process death, reboot, biometric cancellation, device credential fallback, app updates and lock timeout behaviour.
+
+F. SETTINGS AND RULEBOOK CONSISTENCY
+
+The Settings landing page must remain category-wise and spacious. The “Customize Points & Rules” category is the canonical place for all point amounts and point-related rules. Sleep, Alarm, Freestyle, Categories and College screens can show relevant current values, but their edit actions should open the corresponding central setting rather than creating duplicate independent values.
+
+The Rulebook must document:
+- The five-minute alarm grace period and missed-alarm penalty.
+- How snooze interacts with the grace period.
+- The configurable missed-alarm deduction.
+- Sleep maximum and the default two-points-per-completed-extra-hour rule.
+- The sleep-log correction warning and point reversal.
+- The points ledger and prevention of duplicate transactions.
+- Both privacy locks, their scope and their limitations.
+
+When the user customises any of these values, the Rulebook must display the current configured value and distinguish it from the factory default.
+
+G. ACCEPTANCE TESTS FOR THESE NEW REQUIREMENTS
+
+Add automated tests for:
+- Alarm dismissed before grace expiry: no penalty.
+- Alarm dismissed after grace expiry: apply exactly one penalty according to the defined policy.
+- Alarm delivery delayed by Android: no unjustified penalty.
+- Snoozed alarm: no premature missed penalty.
+- Repeated alarm: one penalty per genuinely missed occurrence, never duplicates.
+- Alarm edited/deleted after a missed occurrence: history preserved.
+- Sleep exactly at maximum: no oversleep deduction.
+- Sleep 1 completed hour beyond maximum: 2-point default deduction.
+- Sleep 2 completed hours beyond maximum: 4-point default deduction.
+- Partial extra hour: apply the documented completed-hour policy.
+- Sleep log added late: warning and preview shown.
+- Sleep log correction reducing duration: previous penalty reversed/adjusted.
+- Sleep log correction increasing duration: only the correct additional penalty applied.
+- Overlapping sleep logs: conflict handled safely.
+- Open/incomplete sleep session: no final oversleep penalty.
+- Repeated recalculation: no duplicate penalty transactions.
+- App Lock and Journal Lock can be enabled independently.
+- App Lock enabled, Journal Lock disabled.
+- Journal Lock enabled, App Lock disabled.
+- Both locks enabled with different credentials.
+- Biometric cancellation and fallback.
+- Locked diary content absent from widgets, notifications, search previews and app switcher snapshots.
+- No lock prevents alarm delivery.
+
+END OF ADDENDUM
+
+================================================================================
+SOURCE-ZIP AUDIT ADDENDUM — EXHAUSTIVE FEATURE PRESERVATION AND PROFESSIONAL
+PRODUCT TRANSFORMATION (MANDATORY)
+================================================================================
+
+SOURCE OF TRUTH
+The uploaded source project is named: Luma-calendar-main (20).zip.
+It is the actual existing Luma application. Do not treat the earlier written
+requirements as a complete feature list. The ZIP contains the real implementation,
+data model, services, widgets, permissions, tests, and current behaviours.
+
+You MUST inspect the entire uploaded ZIP before designing or changing anything.
+Read all Kotlin source files, Compose screens, ViewModels, repositories, Room
+entities/DAOs/database migrations, DataStore preferences, AndroidManifest,
+resources, assets, widget providers/layouts, domain/scoring engines, alarm and
+reminder services, backup/restore code, diagnostics, documentation, and tests.
+Also inspect the nested Luma_Redesigned.zip if it is present. Compare the nested
+project with the outer project and report which version is authoritative for each
+file. Do not silently select an older implementation.
+
+Do not rely on README descriptions alone. Trace the actual code paths and data
+flow. Where code and documentation differ, identify the discrepancy and use the
+working current implementation as the baseline unless there is a confirmed bug
+or an explicit product requirement below to change it.
+
+CORE MISSION
+Turn the complete existing Luma application into a coherent, polished,
+professional, accessible, reliable product for a broad audience. This is a
+product transformation, not a feature-removal exercise and not a visual-only
+reskin.
+
+For every existing feature:
+1. Identify its user-facing purpose.
+2. Identify every screen, dialog, setting, preference, entity, DAO, service,
+   receiver, scheduled job, widget, permission, notification, asset, and test
+   involved.
+3. Preserve its useful behaviour and data.
+4. Improve the UX, terminology, accessibility, onboarding, error handling,
+   customisation, and reliability.
+5. Make it understandable to people who are not the original developer/user.
+6. Add sensible defaults and progressive disclosure so advanced features do not
+   overwhelm first-time users.
+7. Provide a setting or meaningful configuration when a feature reasonably
+   needs customisation.
+8. Keep every control functional. No decorative toggles, placeholder buttons,
+   fake charts, dead settings, or screens that only look implemented.
+9. Keep features discoverable. Do not bury important capabilities in unrelated
+   settings.
+10. Add tests for the feature's domain logic and its edge cases.
+
+Do not remove a feature simply because it was not repeated in the latest chat.
+Do not assume that a feature is unimportant because it is unusual. If a feature
+is tied to Bytewise, classify it separately under the Bytewise removal rule below.
+If a feature cannot safely be retained, explain why and propose a safe replacement
+before removing it.
+
+BYTEWISE REMOVAL RULE
+Remove the Bytewise product integration from public Luma 2.0 as previously
+specified: Bytewise tab, sync/provider/auth/contracts, curriculum index and
+bundled curriculum data, Bytewise-specific reminders/metrics/settings/widgets
+references, permissions, package queries, navigation and obsolete tests.
+Do not remove general learning, study, reading, project, review, timetable,
+calendar, productivity, or manual activity logging features merely because they
+were previously connected to Bytewise. Replace Bytewise-only dashboard metrics
+with useful user-configurable personal metrics or omit them cleanly.
+Remove dead code and assets after confirming there are no remaining references.
+Do not break migration of user data unrelated to Bytewise.
+
+EXHAUSTIVE EXISTING FEATURE INVENTORY — PRESERVE AND PROFESSIONALISE
+
+A. HOME / DAILY DASHBOARD
+- Preserve the home dashboard as the daily command centre.
+- Preserve the date-aware header and mascot/companion presentation.
+- Preserve the daily and month-to-date circular progress rings; redesign them
+  professionally rather than replacing their scoring semantics with a new formula.
+- Preserve task, schedule, deadline and other meaningful progress indicators.
+- Preserve upcoming and overdue deadline visibility; improve the horizontal
+  browsing and prioritisation experience.
+- Preserve today's agenda and today's college lecture/timetable summary.
+- Preserve quick actions and quick-add entry points.
+- Preserve Freestyle state, active-session duration, and the ability to log or
+  finish a session from the dashboard.
+- Preserve sleep banner/session state and the ability to record sleep/wake-up.
+- Preserve the daily motivational quote/line card and its user-editable content.
+- Preserve useful daily context without intrusive greetings or forced social tone.
+- Make dashboard sections individually configurable: show/hide, reorder where
+  practical, compact/comfortable density, and choose which metrics appear.
+- Ensure empty states guide the user to create their first item.
+- Ensure loading, error, offline, and no-data states are designed, not blank.
+
+B. CALENDAR, EVENTS, TASKS, SCHEDULES AND REMINDERS
+- Preserve the monthly calendar grid, month navigation, date selection, colour
+  coding, event pills, selected-date agenda and full agenda list.
+- Preserve day history and hourly/day timeline views, including visible-hour
+  range customisation and the display of calendar items, Freestyle logs and diary
+  markers where appropriate.
+- Preserve Monthly Wrap and its historical month summaries/details.
+- Preserve the existing top-level item types and their distinct time semantics:
+  * Event: all-day/date-based.
+  * Schedule: start and end time.
+  * Task: start and end time, completion state and deadline capability.
+  * Reminder: single trigger time.
+- Preserve existing category coverage and make categories user-manageable:
+  Working Day, Holiday, College Lectures, College Exams, Personal, Movies,
+  Series, Books, Study/Reading, Custom, Assignments, Projects, Deadlines,
+  College Reminder, Personal Reminder, and any other source-defined categories.
+- Preserve main-category grouping and category colour overrides.
+- Allow broad-audience users to rename categories, create categories, choose
+  icons/colours, archive categories, and set default behaviour. Protect system
+  categories and historical references from destructive renaming/deletion.
+- Preserve multi-day events, full-day events, timed events, locations/rooms,
+  descriptions/notes, completion state, deadline flag, routine flag and repeat
+  days, early-finish option, and rescheduling/edit/delete flows.
+- Preserve the ability to finish eligible tasks early when enabled.
+- Preserve multiple reminders per event, reminder offsets in minutes/hours/days,
+  before-start and after-start rules, at-start reminders, enabled state, and
+  category-level default reminder rules.
+- Preserve notification, sound, vibration, alarm-mode and flash-interruption
+  options per reminder where currently supported.
+- Preserve the category reminder defaults editor and allow users to customise
+  defaults by category without changing already-created event-specific rules
+  unless they explicitly choose to apply changes.
+- Preserve reminder cancellation/rescheduling when an event is completed,
+  deleted, moved, or edited. Prevent stale or duplicate notifications.
+- Preserve useful quick date choices and improve date/time pickers.
+- Use locale-aware date presentation and user-selectable time format. Default to
+  12-hour AM/PM where specified in the product requirements, with optional 24h.
+- Add robust handling for timezone changes, daylight-saving changes, reboot,
+  exact-alarm permissions and Android background restrictions.
+- Ensure calendar data remains useful without internet access.
+
+C. FLASH INTERRUPTIONS — THIS IS A CORE EXISTING FEATURE
+Do not drop, simplify away, or replace the Flash Interruption system with a
+normal notification.
+
+Preserve and professionally redesign the complete existing flash-interruption
+experience, including the existing FlashOverlayService, FlashPopupActivity,
+FlashInterruptionDialog, FlashExcuse and associated scheduling/permission flows.
+Inspect their actual source behaviour and preserve every useful interaction.
+
+The feature must include:
+- User-configurable global enable/disable.
+- Per-reminder/per-event flash enable/disable where supported.
+- Hourly Freestyle check-in interruption when Freestyle is active, respecting
+  the current ON / PAUSE / OFF state and configured check-in rules.
+- The existing actionable interruption/popup experience, not just a banner.
+- Clear context about the activity/task/event being interrupted.
+- Appropriate actions such as mark/log, complete, snooze, dismiss, skip, or
+  record a reason where supported by the existing flow.
+- Preserve the existing excuse/skip/reason flow; improve wording and make it
+  non-shaming and understandable.
+- Preserve the setting that respects screen-off state. Explain clearly what it
+  means and allow users to choose whether flash interruptions are skipped when
+  the screen is off.
+- Respect quiet hours, notification permissions, system overlay permissions,
+  battery restrictions and Android version restrictions.
+- Do not unexpectedly launch over calls, emergency flows, other critical
+  activities, or while the user has disabled interruptions.
+- Avoid repeatedly interrupting after a user has dismissed or snoozed an alert.
+- Make interruption frequency and intensity configurable, with sensible defaults.
+- Provide an interruption history/log where appropriate, without collecting
+  unrelated private data.
+- If Android restrictions prevent a full-screen interruption, fall back clearly
+  to a notification and explain the limitation; never pretend the interruption
+  appeared.
+- Provide a test/demo action in settings so users can preview the interruption.
+- Preserve accessibility: screen-reader labels, touch targets, contrast, reduced
+  motion, and controls that do not depend only on colour.
+- Do not use Accessibility Service permission as a shortcut. Request only the
+  minimum Android permissions and explain them at the point of need.
+
+D. FREESTYLE / ACTIVITY LOGGING
+- Preserve Freestyle states ON, PAUSE and OFF, including elapsed-time and
+  accumulated-time correctness across pause/resume/reboot where applicable.
+- Preserve session start, pause, resume, stop, duration and log-save flows.
+- Preserve hourly flash/check-in behaviour when Freestyle is ON, not while OFF
+  and according to PAUSE semantics.
+- Preserve split/activity logging within a Freestyle session and manual logs.
+- Preserve existing activity types such as Movies, Series, Social Media,
+  Doomscrolling, Did Nothing, Study/Reading, Learning, Personal and Custom.
+- Make activity types fully customisable: add, rename, reorder, colour/icon,
+  archive, set review behaviour and configure point contribution.
+- Allow a user to record title, notes, start/end, duration and category.
+- Preserve edit/delete flows and ensure edits update derived totals safely.
+- Preserve review creation from eligible Freestyle logs, with optional linking.
+- Do not automatically monitor Instagram, Reels, other apps or screen content.
+  Any activity tracking remains user-controlled/manual unless a separately
+  consented supported feature is explicitly designed.
+- Provide non-judgmental labels and avoid shaming users for downtime.
+
+E. SCORING, PRODUCTIVITY ENGINE AND POINTS
+- Preserve the existing domain scoring engine and input builder as the source of
+  truth. Do not calculate progress separately in UI components.
+- Preserve the eight daily 3-hour blocks and the established handling of started
+  blocks, current partial block and future blocks. Do not silently change the
+  denominator or include future blocks as zero.
+- Preserve daily and month-to-date progress calculations, history and
+  consistency between Home, Calendar, mascot and widgets.
+- Preserve planned and unplanned activity scoring, manual logs, Freestyle
+  contributions and category-based point rules.
+- Preserve the existing editable point rules and general rules, but consolidate
+  them into the central Settings > Customize Points & Rules area requested by
+  the user.
+- Support point rates, planned completion, unplanned activity, positive and
+  negative points, category/subcategory overrides and configurable labels.
+- Make category and point setup approachable for new users through starter
+  presets and examples, while allowing advanced customisation.
+- Avoid double counting the same activity through a task, Freestyle log and
+  manual log. Define clear source precedence and deduplication.
+- Show a transparent point ledger explaining where each point came from or was
+  deducted, including timestamp, reason, source and reversal/adjustment.
+- Preserve historical snapshots or versioned rule references so editing today's
+  rules does not silently rewrite past scores.
+- If users request historical recalculation, show a preview of affected dates,
+  totals and consequences and require explicit confirmation.
+- Make reset-to-defaults reversible where possible and warn before destructive
+  resets.
+- Add tests for day boundaries, partial blocks, midnight, timezone changes,
+  duplicated inputs, edits, deleted source records, negative values, and month
+  aggregation.
+
+F. SLEEP TRACKING AND SLEEP POINT RULES
+- Preserve existing sleep session start/wake-up and manual sleep log entry/edit.
+- Preserve overnight sleep handling, duration calculation and daily assignment.
+- Make sleep target/maximum duration configurable.
+- Apply the requested default: 8-hour maximum and 2-point deduction per
+  completed extra hour, configurable or disableable in Customize Points & Rules.
+- Make rounding policy explicit (completed hours by default); do not silently
+  round partial hours up.
+- A late-added or edited sleep log that changes a previously applied deduction
+  must show a warning and preview of old duration, new duration, old deduction,
+  new deduction and net point adjustment.
+- On confirmation, reverse/adjust the previous ledger entry; never double-charge.
+- Preserve audit history. Do not apply a final oversleep penalty to an open,
+  incomplete or invalid session.
+- Detect overlapping or duplicate sleep logs and ask the user to resolve them.
+- Explain the rule in onboarding and Rulebook in plain language.
+- Do not let sleep penalties create impossible or confusing negative totals;
+  define and test the chosen ledger policy.
+
+G. ALARMS — PRESERVE ALL MODES AND MAKE THEM CONFIGURABLE
+The existing source has a dedicated alarm module, AlarmEntity, AlarmOutcomeEntity,
+AlarmScheduler, AlarmReceiver, AlarmBootReceiver, AlarmRingActivity,
+AlarmRingService and AlarmPlayer. Preserve and improve the actual clock-alarm
+feature. Do not confuse clock alarms with calendar reminders.
+
+Preserve:
+- One-time alarms and repeating alarms.
+- Individual repeat-day selection, once, weekdays, weekends and every day.
+- Alarm label.
+- Sound mode: normal tone, READ_ALOUD, and VIBRATE_ONLY.
+- System/default alarm tone and custom sound URI where supported.
+- Vibration-only mode must never accidentally play a tone.
+- Read-aloud mode must use Android text-to-speech to speak the alarm label
+  clearly, with configurable voice/rate/volume where supported and a sensible
+  fallback if TTS is unavailable.
+- Sound plus vibration, sound only and vibration only options.
+- Per-alarm enable/disable, add, edit and delete.
+- Clear next-ring information and repeat summary.
+- Ring screen with accessible snooze and dismiss/stop controls.
+- Snooze behaviour and duration configurable in settings, with a sensible
+  default and safeguards against duplicate scheduling.
+- Correct handling after device reboot, app update, timezone changes, daylight
+  saving changes, permission changes and process death.
+- Exact alarm permission education and graceful fallback where Android requires
+  user approval.
+- Correct audio focus, alarm stream usage, foreground service lifecycle, wake
+  locks and cleanup after stop.
+- Prevent duplicate rings and duplicate outcome records.
+- Keep alarms functioning offline.
+- Never show advertisements on alarm setup, alarm ringing, snooze or dismissal.
+
+Alarm missed-point rule requested:
+- The alarm's scheduled ring begins at its configured time.
+- Give the user a configurable grace period; default is 5 minutes.
+- Only if the alarm was actually delivered and remains neither dismissed nor
+  snoozed/handled according to the user's chosen policy after the grace period,
+  mark it as missed and apply the configured point deduction.
+- Default deduction amount must be configurable in Customize Points & Rules.
+- The grace duration and missed-alarm policy must also be configurable there.
+- Do not deduct points merely because Android failed to deliver an alarm, exact
+  alarm permission was missing, the app was force-stopped, the device was off,
+  or an OS restriction prevented delivery. Record delivery uncertainty and do
+  not falsely classify it as user failure.
+- Define explicitly how snooze affects the missed-alarm rule. Make this policy
+  visible and user-configurable; no hidden penalty.
+- A single alarm occurrence may create at most one penalty. Repeated alarms on
+  different dates are separate occurrences.
+- If the user corrects a mistaken outcome, provide a point-ledger reversal with
+  confirmation and audit trail.
+- Explain all of this in onboarding and Rulebook.
+- Add tests for exact grace boundary, just-before/after boundary, snooze,
+  dismissal, duplicate receiver delivery, reboot, permission denial, missed
+  delivery, recurring alarms, timezone/DST and outcome corrections.
+
+H. DAILY DIGEST / NOTIFICATION SYSTEM
+- Preserve DailyDigest and DailyDigestReceiver, daily summaries and weekly
+  review/reminder flows where present.
+- Preserve category-level reminder defaults and individual reminder settings.
+- Preserve quiet hours, notification sound, vibration, reminder toggles and
+  scheduling preferences.
+- Make digest time, included sections, frequency and notification style
+  configurable.
+- Prevent duplicate digests and stale notifications.
+- Ensure notifications do not leak private diary/review content while the
+  Journal lock is active.
+- Give users clear notification permission education and an in-app test action.
+
+I. MASCOT / COMPANION SYSTEM
+- Preserve the mascot mood engine, daily mascot state, expression thresholds,
+  manual/automatic expression selection, mascot widget and deadline badge.
+- Preserve the supplied original mascot assets if they are part of the source.
+  Do not redraw or replace the user's original mascot without explicit approval.
+- Preserve the expression range represented in the source assets and ensure
+  missing assets have safe fallbacks.
+- Separate score from emotion: no instant happiness because one task is checked.
+- Personal tasks must not independently trigger emotional judgement unless the
+  user explicitly enables that behaviour.
+- Preserve deadline urgency indicators and configurable deadline number badge.
+- Preserve widget enable/disable and automatic/manual expression controls.
+- New mascot families, if included, must be optional and original; do not remove
+  the existing mascot identity or force a mascot on users who prefer none.
+- Allow users to choose companion style, visibility, expression mode, intensity,
+  animations and reduced-motion mode.
+- Keep mascot behaviour explainable and non-shaming.
+
+J. DIARY / JOURNAL
+- Preserve diary list/calendar/date filtering, create/edit/delete, diary editor,
+  categories and mood selection.
+- Preserve Personal and Power diary categories or their current equivalent.
+- Preserve diary moods including Good, Calm, Grateful, Proud, Tired, Stressed
+  and Low, with optional custom moods.
+- Preserve date/time, written content, notes and any existing entry metadata.
+- Preserve diary-to-calendar marker behaviour without making the marker a
+  duplicate diary record.
+- Preserve locked diary-entry handling and pending-entry navigation.
+- Journal privacy lock must protect diary content from previews, search,
+  notifications, widgets, app switcher screenshots and unintended deep links.
+- Do not delete diary entries when linked calendar markers are removed.
+- Add export/backup coverage and ensure private data is not sent to ad SDKs.
+
+K. REVIEWS / MEDIA LIBRARY / SERIES
+- Preserve Reviews as an independent persistent library, not a disposable
+  attachment to calendar tasks.
+- Preserve all source review categories: Exams, Movies, Series, Books, Lectures,
+  Study Topics and Custom/Others, plus any supported custom categories.
+- Preserve 0.5-step ratings, date, title, category, tags, description, cover
+  image URI, written review, personal notes, good things, bad things and search.
+- Preserve spoiler-safe notes and appropriate filtering/sorting.
+- Preserve AI media/movie import dialogs and their validation/preview flows.
+- Preserve series entities, series detail, season/episode widgets and episode
+  references. Do not flatten series into a generic movie review.
+- Preserve genre, emotional reaction, favourite moments and media-specific
+  review fields.
+- Preserve study/lecture review fields: understanding rating, difficulty,
+  key takeaways, what was learned and needs-revision status.
+- Preserve optional completion tracking and completed/not-completed state.
+- Preserve soft references to calendar/Freestyle sources; deleting a task or
+  Freestyle log must not delete the review.
+- Preserve review creation from eligible calendar events and Freestyling.
+- Keep diary and reviews as separate data domains even if placed under one
+  Journal navigation destination with sub-tabs.
+- Allow user-defined review categories, custom fields where practical, cover
+  management and library organisation.
+- Protect reviews with the Journal lock when the user chooses.
+- Make all import errors understandable and recoverable.
+
+L. COLLEGE / EDUCATION MODULE
+- Preserve multi-semester management, create/edit/switch/archive semesters,
+  semester date ranges, notes and active-semester state.
+- Preserve semester attendance threshold and per-semester attendance settings.
+- Preserve subject creation/edit/delete, code, teacher, room/building, colour,
+  notes and semester association.
+- Preserve weekly timetable grid and lecture editor with weekday, lecture
+  number, start/end, room/building, teacher and notes.
+- Preserve lecture detail screen, quick attendance marking and today's lecture
+  summary.
+- Preserve attendance states and history. Pending/unmarked must remain distinct
+  from attended/absent and must not be counted as either.
+- Preserve cancelled/holiday/future lecture exclusion according to the existing
+  calculator rules and the user's configured policy.
+- Preserve per-subject attendance, skippable/recovery calculations, threshold
+  guidance and the integer-safe calculation. Never approximate the threshold
+  in a way that changes the number of safe absences.
+- Preserve recent attendance changes and audit history.
+- Preserve exams, assignments, holidays and college calendar events.
+- Preserve ResultsSection, marks calculation, internal marks and bonus logic
+  where present. Keep existing established bonus rules unless the user changes
+  them explicitly. Do not silently invent a different bonus policy.
+- Preserve AI Import Assistant: generated schema/prompt, JSON/CSV/table paste,
+  SAF file import, validation preview, duplicate detection, target semester,
+  subject/timetable/calendar import and confirmation flow.
+- Preserve import hardening and helpful field-level error messages.
+- Do not create duplicate subjects or lectures when importing twice.
+- Preserve lecture/review connections and study review functionality.
+- Make College optional and adaptable for users without a college timetable.
+  Allow users to rename the module or disable it without losing archived data.
+- Support different institutions and academic calendars; do not hard-code one
+  university's terminology or semester length.
+- Ensure import does not require network access unless the user deliberately
+  chooses an external AI service. Explain privacy implications.
+
+M. HOME-SCREEN WIDGETS
+Preserve all three source widget families and their real Android widget
+implementations:
+1. Mascot widget: transparent/clean presentation, mood expression, optional
+   deadline number badge, widget enabled state and tap behaviour.
+2. Monthly calendar widget: month grid, month navigation, date cells, colour-
+   coded event pills and quick-add action.
+3. Agenda widget: scrollable agenda, College/Personal filters, item details,
+   quick-add and navigation.
+- Preserve widget update scheduling, provider/service lifecycle and data sync.
+- Make widget settings configurable: choose data sources, categories, sections,
+  labels, colours, density, text size, date range, visibility, refresh behaviour,
+  light/dark/system appearance and available widget sizes.
+- Agenda sections should be renameable, reorderable, addable/removable where
+  appropriate; removing a widget section must never delete source calendar data.
+- Let users choose whether the College section is shown. Users without College
+  can use Personal or other custom sources.
+- Show useful location, lecture number/name/time and event title without
+  clipping. Provide sensible truncation and tap-through details.
+- Support Android widget limitations honestly; do not promise arbitrary
+  interactive Compose controls in RemoteViews.
+- Test widget refresh after create/edit/delete/complete, date rollover, timezone
+  changes, reboot, theme changes and data restore.
+
+N. CUSTOMISATION AND SETTINGS
+- Preserve existing theme mode (system/light/dark), accent palettes, font scale,
+  font styles, colour mixes, custom calendar category colours, reminder defaults,
+  quiet hours, sound/vibration, flash controls, mascot controls, lock settings,
+  backup/restore and integrity check.
+- Preserve the existing Customize screen capabilities for motivational lines,
+  point rules, category names and mascot percentage thresholds.
+- Upgrade settings to professional, clearly separated categories with search,
+  descriptions, previews, reset controls and deep links.
+- Centralise all point values, penalties and scoring policies in
+  Settings > Customize Points & Rules. No hidden competing point settings.
+- Preserve the two independent privacy locks as specified in the main prompt.
+- Keep advanced settings available but progressively disclose them.
+- Provide reset-to-default for each section, not only a global reset.
+- Show which changes affect only future records and which may affect historical
+  calculations.
+- Support export/import of user customisation profiles where practical.
+- Support accessibility text size, contrast, screen reader, reduced motion,
+  haptics and notification controls.
+- Support custom category labels, colours, icons, order, visibility, archive,
+  defaults and point rules without corrupting old records.
+
+O. BACKUP, RESTORE AND DATA INTEGRITY
+- Preserve BackupManager and all existing offline JSON export/restore/merge
+  functionality and integrity checks.
+- Preserve merge-safe restore and duplicate handling.
+- Add every new table, preference, alarm outcome, point-ledger event, category,
+  rule version, privacy setting (never export raw PINs/secrets) and widget
+  configuration to the correct backup schema.
+- Version the backup format and support older backup versions.
+- Validate backup files before applying changes; show preview, conflicts and
+  errors; provide rollback or atomic restore where feasible.
+- Never overwrite newer local data silently.
+- Preserve relationships between calendar events, reviews, diary entries,
+  college records, alarms and logs.
+- Make export/import understandable to nontechnical users and work offline.
+- Clearly distinguish local backup from cloud sync. Do not add cloud sync or
+  mandatory account unless separately approved.
+
+P. CRASH REPORTING / DIAGNOSTICS / SUPPORT
+- Preserve CrashReporter and any existing diagnostic UI/flows.
+- Improve crash report presentation for ordinary users: timestamp, app version,
+  Android version, device model, readable summary and optional technical details.
+- Never expose private diary, review, alarm label or activity content in a
+  crash report by default.
+- Allow user-controlled copy/export/share of a report.
+- Add a diagnostics screen for permission status, exact alarm state, notification
+  state, overlay state, widget state, database integrity and scheduling health.
+- Do not transmit reports automatically. Explain exactly what is shared if a
+  user chooses to share.
+- Add meaningful logging without storing secrets or unnecessary personal data.
+
+Q. QUOTES / MOTIVATIONAL LINES
+- Preserve daily quote assets/provider and quote selection mode.
+- Preserve the user's ability to add, edit, delete, disable and rotate personal
+  lines and optional attribution.
+- Make quote frequency, source and visibility configurable.
+- Do not silently replace source content or misattribute quotations.
+- Handle missing/invalid quote data gracefully.
+
+R. SECURITY / PRIVACY
+- Preserve the existing app-lock foundation only after reviewing its actual
+  security implementation; do not assume a UI PIN dialog is secure.
+- Implement the two independent locks specified in the main prompt:
+  whole-app lock and separate Journal lock.
+- Never store raw PINs. Use platform security primitives and secure verifier
+  storage; rate-limit attempts and protect against trivial bypasses.
+- Locks must not prevent alarm delivery or critical notification scheduling.
+- Do not claim encryption-at-rest unless database/file encryption is actually
+  implemented and tested.
+- Do not send diary, review, sleep, Freestyle or personal calendar details to
+  advertising systems or analytics.
+- Make privacy controls and permissions understandable and optional where
+  possible.
+- Provide local-first operation and user-controlled backup.
+- Ensure notification, widget, recent-app and app-switcher previews respect
+  privacy choices.
+
+S. ACCESSIBILITY, LOCALISATION AND BROAD-AUDIENCE READINESS
+- Use proper string resources; do not hard-code user-facing copy throughout
+  Compose code.
+- Support locale-aware dates, times, numbers and week-start preferences.
+- Avoid assuming the user is a student, has a college, uses a mascot, tracks
+  productivity, or wants point scoring. Make modules optional and onboarding
+  configurable.
+- Use inclusive, plain language and explain unfamiliar terms.
+- Support TalkBack, font scaling, contrast, colour-blind-safe distinctions,
+  keyboard/switch navigation where applicable, reduced motion and large touch
+  targets.
+- Design empty states, first-run states, permission-denied states, offline
+  states, errors, loading and recovery states.
+- Allow people to use only Calendar, Alarms, Journal, Sleep or other desired
+  modules without forced activation of everything.
+- Keep the product cohesive: a user should understand how the modules relate,
+  but each should remain independently useful.
+
+T. PROFESSIONAL DESIGN SYSTEM AND UX QUALITY
+Use the approved Dribbble-inspired visual direction as a quality reference,
+not as a literal template. Build a complete, reusable design system:
+- Premium editorial layout, clear information hierarchy, generous whitespace,
+  aligned grids and deliberate composition.
+- Warm neutral base with carefully controlled forest/eucalyptus, dusty blue,
+  lavender, coral/apricot and sand accents; retain excellent contrast.
+- Consistent typography scale, icon family, spacing, corner radii, elevation,
+  borders, surfaces, motion and interaction states.
+- Beautiful light and dark themes, with all screens designed in both.
+- Strong visual identity without visual noise, excessive gradients, random
+  colours, excessive glassmorphism or generic template appearance.
+- Polished micro-interactions and transitions that respect reduced-motion.
+- Avoid cramped settings and giant empty cards. Use compact but readable
+  information density.
+- Use consistent card anatomy and navigation patterns.
+- Include skeleton/loading, empty, error, disabled, selected, pressed, focused,
+  success and destructive states.
+- Create responsive layouts for different Android screen sizes and font scales.
+- Reuse components instead of implementing each screen with unrelated styles.
+- The provided UI reference image is a design reference only. Do not copy its
+  exact text or invent UI features that do not exist in the application.
+- The UI should feel like a finished commercial-quality app, not a prototype.
+
+U. ARCHITECTURE, MIGRATIONS AND IMPLEMENTATION PROCESS
+- Keep Kotlin, Jetpack Compose, Room, DataStore and native Android APIs unless a
+  strong technical reason is documented.
+- Preserve layered separation between UI, ViewModels, repository, domain logic,
+  persistence, scheduling and Android platform integrations.
+- Do not place scoring, alarm penalty, attendance or sleep calculations inside
+  Composables.
+- Keep one source of truth for each domain calculation.
+- Add Room migrations; never use destructive migration in production.
+- Preserve existing records, identifiers, timestamps and relationships.
+- Keep backup compatibility and migration tests.
+- Keep AlarmManager/notification/widget services reliable across Android API
+  levels and manufacturer battery management differences.
+- Remove Bytewise dependencies cleanly without damaging generic app behaviour.
+- Do not replace working implementations with mock data or TODOs.
+- Do not make unrelated changes just to simplify the code.
+- Implement in safe phases, but first deliver a complete audit and plan.
+- After each phase, compile, run relevant unit/instrumentation tests, inspect
+  logs and verify the changed flows.
+- Build both debug and release variants where possible.
+- Check manifest permissions, exported components, foreground service types,
+  notification channels, exact alarm and full-screen intent rules.
+- Provide a final changed-file report, database migration report, permissions
+  report, test report, build status, known Android limitations and manual QA
+  checklist.
+
+MANDATORY DELIVERABLES BEFORE IMPLEMENTATION
+1. Full feature inventory extracted from the actual ZIP, grouped by module.
+2. Source trace matrix: feature -> screens -> ViewModels -> domain logic ->
+   database/preferences -> services/receivers/widgets -> permissions -> tests.
+3. Keep / improve / redesign / remove (Bytewise-only) decision for every feature.
+4. Data migration and compatibility plan.
+5. Permission and Android background-execution plan.
+6. UI design system and screen-by-screen design plan.
+7. Phase-by-phase implementation plan with acceptance criteria.
+8. List of ambiguities or source-code defects that require a decision. Do not
+   silently guess or remove functionality.
+
+MANDATORY FINAL ACCEPTANCE CHECKLIST
+Do not call Luma 2.0 complete until all applicable items pass:
+- Every retained source feature has a working destination in the new app.
+- Every existing feature has been reviewed, not only those mentioned in chat.
+- Flash interruption still works and all settings/permission fallbacks work.
+- Alarm normal tone, custom tone, read-aloud and vibration-only modes work.
+- Alarm repeat days, snooze, dismiss, boot restore and missed-alarm logic work.
+- Sleep sessions, late edits, warning previews and point adjustments work.
+- Calendar event types, categories, multi-reminders, routines, deadlines and
+  hourly/day views work.
+- Daily/monthly scoring agrees across app, history, mascot and widgets.
+- Freestyle ON/PAUSE/OFF, hourly check-ins, activity splits and manual logs work.
+- Mascot manual/automatic modes and widgets work without false emotional jumps.
+- Diary and Reviews persist independently and privacy locks protect them.
+- Series, seasons, episodes, cover images, AI import and study review fields work.
+- College semesters, subjects, timetable, attendance, history, marks and imports
+  work, including duplicate-import protection.
+- All three widgets render, update and navigate correctly.
+- Quotes, user motivational lines, themes, fonts, colour customisation and
+  category settings work.
+- Backup, restore, integrity checks and migrations preserve user data.
+- Crash reports and diagnostics work without leaking private content.
+- Bytewise-only code, UI, assets, permissions and references are removed.
+- No destructive migrations, placeholder controls, dead navigation or fake data.
+- All tests pass and the app builds successfully.
+
+IMPORTANT EXECUTION RULE
+Do not start by generating a new app from scratch. First audit and understand the
+uploaded ZIP. Then evolve the existing codebase feature by feature. If the AI
+Studio environment cannot inspect the ZIP or cannot modify all files in one
+operation, state that limitation and request/use the source in manageable
+batches. Never claim that every feature was copied unless the source-to-destination
+trace matrix and tests demonstrate it.

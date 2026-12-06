@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">आपका जीवन, एक साथ।</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_calendar">कैलेंडर</string>
+    <string name="nav_college">कॉलेज</string>
+    <string name="nav_journal">जर्नल</string>
+    <string name="nav_alarms">अलार्म</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_edit">संपादित करें</string>
+    <string name="action_add">जोड़ें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_skip">छोड़ें</string>
+    <string name="action_reset">रीसेट करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="home_daily_progress">आज</string>
+    <string name="home_monthly_progress">इस महीने</string>
+    <string name="home_time_blocks">3-घंटे के ब्लॉक</string>
+    <string name="home_upcoming_deadlines">आगामी समय-सीमा</string>
+    <string name="home_today_agenda">आज की योजना</string>
+    <string name="home_today_lectures">आज की कक्षाएं</string>
+    <string name="home_sleep_card">नींद और आराम</string>
+    <string name="home_freestyle_card">फ्रीस्टाइल</string>
+    <string name="home_daily_line">आज का विचार</string>
+    <string name="home_quick_add">त्वरित लॉग</string>
+    <string name="journal_tab_diary">डायरी</string>
+    <string name="journal_tab_reviews">समीक्षाएं</string>
+    <string name="widget_mascot_name">लूमा साथी</string>
+    <string name="widget_calendar_name">लूमा मासिक कैलेंडर</string>
+    <string name="widget_agenda_name">लूमा एजेंडा</string>
+    <string name="alarm_ring_dismiss">बंद करें</string>
+    <string name="alarm_ring_snooze">स्नूज़</string>
+    <string name="rulebook_title">लूमा नियम पुस्तिका</string>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_search_hint">सेटिंग्स या नियम खोजें…</string>
+    <string name="privacy_notice_short">आपका निजी डेटा डिफ़ॉल्ट रूप से आपके डिवाइस पर स्थानीय रूप से सुरक्षित रहता है। बैकअप और विज्ञापन प्राथमिकताएं आपके नियंत्रण में हैं।</string>
+    <string name="language_label">भाषा</string>
+    <string name="ad_label_sponsored">प्रायोजित</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">Your Life, Together.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_college">College</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_alarms">Alarms</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Add</string>
+    <string name="action_close">Close</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_reset">Reset to Default</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="home_daily_progress">Today</string>
+    <string name="home_monthly_progress">Month to Date</string>
+    <string name="home_time_blocks">Daily 3-Hour Blocks</string>
+    <string name="home_upcoming_deadlines">Upcoming Deadlines</string>
+    <string name="home_today_agenda">Today\'s Agenda</string>
+    <string name="home_today_lectures">Today\'s Lectures</string>
+    <string name="home_sleep_card">Sleep &amp; Rest</string>
+    <string name="home_freestyle_card">Freestyle</string>
+    <string name="home_daily_line">Daily Note</string>
+    <string name="home_quick_add">Quick Log</string>
+    <string name="journal_tab_diary">Diary</string>
+    <string name="journal_tab_reviews">Reviews</string>
+    <string name="widget_mascot_name">LUMA Companion</string>
+    <string name="widget_calendar_name">LUMA Monthly Calendar</string>
+    <string name="widget_agenda_name">LUMA Agenda</string>
+    <string name="alarm_ring_dismiss">Dismiss</string>
+    <string name="alarm_ring_snooze">Snooze</string>
+    <string name="rulebook_title">LUMA Rulebook</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_search_hint">Search settings, rules, or features…</string>
+    <string name="privacy_notice_short">Your personal records stay stored locally on your device by default. You control backups, exports, and optional ad preferences.</string>
+    <string name="language_label">Language</string>
+    <string name="ad_label_sponsored">Sponsored</string>
+    <string name="lock_app_title">Unlock LUMA</string>
+    <string name="lock_enter_pin">Enter your PIN to continue</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">Dein Leben, vereint.</string>
+    <string name="nav_home">Start</string>
+    <string name="nav_calendar">Kalender</string>
+    <string name="nav_college">Studium</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_alarms">Wecker</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_add">Hinzufügen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_skip">Überspringen</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="home_daily_progress">Heute</string>
+    <string name="home_monthly_progress">Dieser Monat</string>
+    <string name="home_time_blocks">3-Stunden-Blöcke</string>
+    <string name="home_upcoming_deadlines">Fristen</string>
+    <string name="home_today_agenda">Heutige Agenda</string>
+    <string name="home_today_lectures">Heutige Vorlesungen</string>
+    <string name="home_sleep_card">Schlaf &amp; Ruhe</string>
+    <string name="home_freestyle_card">Freestyle</string>
+    <string name="home_daily_line">Tagesimpuls</string>
+    <string name="home_quick_add">Schnelllog</string>
+    <string name="journal_tab_diary">Tagebuch</string>
+    <string name="journal_tab_reviews">Bewertungen</string>
+    <string name="widget_mascot_name">Luma Begleiter</string>
+    <string name="widget_calendar_name">Luma Monatskalender</string>
+    <string name="widget_agenda_name">Luma Agenda</string>
+    <string name="alarm_ring_dismiss">Stoppen</string>
+    <string name="alarm_ring_snooze">Schlummern</string>
+    <string name="rulebook_title">Luma Regelwerk</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_search_hint">Einstellungen oder Regeln suchen…</string>
+    <string name="privacy_notice_short">Deine persönlichen Daten bleiben standardmäßig lokal auf deinem Gerät gespeichert. Du steuerst Backups und Werbeeinstellungen.</string>
+    <string name="language_label">Sprache</string>
+    <string name="ad_label_sponsored">Gesponsert</string>
+</resources>

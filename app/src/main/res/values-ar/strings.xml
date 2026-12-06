@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">حياتك، في مكان واحد.</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_calendar">التقويم</string>
+    <string name="nav_college">الدراسة</string>
+    <string name="nav_journal">اليوميات</string>
+    <string name="nav_alarms">المنبهات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_skip">تخطي</string>
+    <string name="action_reset">استعادة الافتراضي</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="home_daily_progress">اليوم</string>
+    <string name="home_monthly_progress">هذا الشهر</string>
+    <string name="home_time_blocks">فترات ٣ ساعات</string>
+    <string name="home_upcoming_deadlines">المواعيد القادمة</string>
+    <string name="home_today_agenda">جدول اليوم</string>
+    <string name="home_today_lectures">محاضرات اليوم</string>
+    <string name="home_sleep_card">النوم والراحة</string>
+    <string name="home_freestyle_card">الوضع الحر</string>
+    <string name="home_daily_line">عبارة اليوم</string>
+    <string name="home_quick_add">تسجيل سريع</string>
+    <string name="journal_tab_diary">المذكرات</string>
+    <string name="journal_tab_reviews">المراجعات</string>
+    <string name="widget_mascot_name">رفيق لوما</string>
+    <string name="widget_calendar_name">تقويم لوما الشهري</string>
+    <string name="widget_agenda_name">أجندة لوما</string>
+    <string name="alarm_ring_dismiss">إيقاف</string>
+    <string name="alarm_ring_snooze">غفوة</string>
+    <string name="rulebook_title">دليل قواعد لوما</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_search_hint">ابحث في الإعدادات أو القواعد…</string>
+    <string name="privacy_notice_short">تبقى بياناتك الشخصية مخزنة محليًا على جهازك افتراضيًا. أنت تتحكم بالنسخ الاحتياطي وتفضيلات الإعلانات.</string>
+    <string name="language_label">اللغة</string>
+    <string name="ad_label_sponsored">ممول</string>
+</resources>

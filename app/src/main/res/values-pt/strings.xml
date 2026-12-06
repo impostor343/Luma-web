@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">Sua vida, integrada.</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_calendar">Calendário</string>
+    <string name="nav_college">Faculdade</string>
+    <string name="nav_journal">Diário</string>
+    <string name="nav_alarms">Alarmes</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_add">Adicionar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_skip">Pular</string>
+    <string name="action_reset">Restaurar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="home_daily_progress">Hoje</string>
+    <string name="home_monthly_progress">No mês</string>
+    <string name="home_time_blocks">Blocos de 3 horas</string>
+    <string name="home_upcoming_deadlines">Prazos</string>
+    <string name="home_today_agenda">Agenda de hoje</string>
+    <string name="home_today_lectures">Aulas de hoje</string>
+    <string name="home_sleep_card">Sono e descanso</string>
+    <string name="home_freestyle_card">Modo livre</string>
+    <string name="home_daily_line">Nota do dia</string>
+    <string name="home_quick_add">Registro rápido</string>
+    <string name="journal_tab_diary">Diário</string>
+    <string name="journal_tab_reviews">Resenhas</string>
+    <string name="widget_mascot_name">Mascote Luma</string>
+    <string name="widget_calendar_name">Calendário Luma</string>
+    <string name="widget_agenda_name">Agenda Luma</string>
+    <string name="alarm_ring_dismiss">Dispensar</string>
+    <string name="alarm_ring_snooze">Soneca</string>
+    <string name="rulebook_title">Livro de Regras</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_search_hint">Buscar ajustes ou regras…</string>
+    <string name="privacy_notice_short">Seus dados pessoais ficam armazenados localmente no dispositivo por padrão. Você controla backups e preferências de anúncios.</string>
+    <string name="language_label">Idioma</string>
+    <string name="ad_label_sponsored">Patrocinado</string>
+</resources>

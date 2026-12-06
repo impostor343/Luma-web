@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">Tu vida, en armonía.</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_calendar">Calendario</string>
+    <string name="nav_college">Estudios</string>
+    <string name="nav_journal">Diario</string>
+    <string name="nav_alarms">Alarmas</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_add">Añadir</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_skip">Omitir</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="home_daily_progress">Hoy</string>
+    <string name="home_monthly_progress">Mes actual</string>
+    <string name="home_time_blocks">Bloques de 3 horas</string>
+    <string name="home_upcoming_deadlines">Próximas entregas</string>
+    <string name="home_today_agenda">Agenda de hoy</string>
+    <string name="home_today_lectures">Clases de hoy</string>
+    <string name="home_sleep_card">Sueño y descanso</string>
+    <string name="home_freestyle_card">Modo libre</string>
+    <string name="home_daily_line">Frase del día</string>
+    <string name="home_quick_add">Registro rápido</string>
+    <string name="journal_tab_diary">Diario</string>
+    <string name="journal_tab_reviews">Reseñas</string>
+    <string name="widget_mascot_name">Mascota Luma</string>
+    <string name="widget_calendar_name">Calendario Mensual Luma</string>
+    <string name="widget_agenda_name">Agenda Luma</string>
+    <string name="alarm_ring_dismiss">Descartar</string>
+    <string name="alarm_ring_snooze">Posponer</string>
+    <string name="rulebook_title">Reglamento de Luma</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_search_hint">Buscar ajustes, reglas o funciones…</string>
+    <string name="privacy_notice_short">Tus datos personales se guardan localmente en tu dispositivo por defecto. Tú decides copias de seguridad y preferencias de anuncios.</string>
+    <string name="language_label">Idioma</string>
+    <string name="ad_label_sponsored">Patrocinado</string>
+</resources>

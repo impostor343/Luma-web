@@ -1,0 +1,501 @@
+# LUMA 2.0 — PROFESSIONAL UI/UX REDESIGN & VISUAL EXPERIENCE PROMPT
+
+## PRIMARY OBJECTIVE
+
+Completely design and implement a premium, modern, visually polished Android UI/UX for Luma 2.0.
+
+Treat this as a professional product designed by an experienced UI/UX team, not a basic Compose application with default Material components.
+
+Use the attached UI reference image as visual inspiration, but do not blindly copy it. Create a more refined, consistent, functional and distinctive design system.
+
+**Important:** This is a UI/UX redesign, not permission to remove, simplify, break or replace existing functionality. Preserve all existing features, data, calculations, navigation logic and business rules.
+
+Do not create a visual-only prototype. Every screen and control must work.
+
+---
+
+# 1. DESIGN LANGUAGE
+
+Create a modern, bright, premium visual identity.
+
+### Overall appearance
+- Clean white and soft-white backgrounds.
+- Clear visual hierarchy and generous spacing.
+- Beautiful rectangular cards with intelligently rounded corners.
+- Circular elements for progress, statistics, scores and visual indicators.
+- Modern pill-shaped buttons and segmented controls.
+- Subtle elevation and layered surfaces.
+- Refined borders and carefully balanced shadows.
+- Consistent iconography.
+- Colourful but tasteful accents.
+- Excellent readability and accessibility.
+
+Avoid:
+- Dull beige-heavy interfaces.
+- Excessive gradients.
+- Excessive glassmorphism.
+- Neon colours.
+- Overcrowded dashboards.
+- Giant unnecessary illustrations.
+- Random corner radii.
+- Default-looking Material UI screens.
+- Excessive animations and decorative effects.
+
+The result should feel like a premium combination of a modern productivity app, personal dashboard and beautifully designed lifestyle application.
+
+# 2. COLOUR SYSTEM
+
+Use white as the primary surface colour.
+
+Create a sophisticated accent palette:
+- Royal blue.
+- Sky blue.
+- Teal.
+- Emerald green.
+- Soft violet.
+- Lavender.
+- Coral.
+- Warm orange.
+- Soft pink.
+- Neutral grey.
+
+Use colours consistently for categories, progress, actions, status indicators and navigation.
+
+Provide:
+- Light mode.
+- Dark mode.
+- System default.
+- Multiple accent colour presets.
+- Custom colour selection.
+- Category-specific colours.
+- Accessible contrast in every theme.
+
+Dark mode must be genuinely redesigned for dark surfaces, not simply an inverted light theme.
+
+# 3. BUTTONS AND INTERACTIVE ELEMENTS
+
+Design a complete custom button system.
+
+Include:
+- Primary filled buttons.
+- Secondary outlined buttons.
+- Tonal buttons.
+- Circular icon buttons.
+- Floating action buttons.
+- Small compact buttons.
+- Pill-shaped buttons.
+- Segmented controls.
+- Toggle switches.
+- Expandable cards.
+- Selection chips.
+- Swipeable action cards.
+- Confirmation and cancellation buttons.
+
+Buttons should have:
+- Clear visual hierarchy.
+- Proper touch targets.
+- Smooth press feedback.
+- Subtle scale or elevation response.
+- Clear disabled states.
+- Loading states where appropriate.
+- Selected and unselected states.
+- Consistent icon and text alignment.
+
+Do not make every button look identical. Choose the right shape and emphasis for the action.
+
+Use circular buttons for compact actions and rectangular or pill-shaped buttons for primary actions.
+
+# 4. ANIMATIONS AND MICROINTERACTIONS
+
+Add professional, restrained animations throughout the application.
+
+Examples:
+- Smooth navigation transitions.
+- Animated progress rings.
+- Progress bar filling.
+- Expand and collapse transitions.
+- Card selection feedback.
+- Button press feedback.
+- Subtle mascot reactions.
+- Calendar date selection.
+- Bottom navigation transitions.
+- Modal and bottom-sheet appearances.
+- Smooth tab switching.
+- Loading indicators.
+- Completion celebrations.
+- Gentle counter transitions.
+
+Animations must feel intentional, smooth and premium.
+
+### Battery and performance requirements — CRITICAL
+
+Do not sacrifice battery life for visual effects.
+
+- Prefer native Jetpack Compose animations.
+- Use short, event-triggered animations.
+- Avoid continuously running animations.
+- Avoid infinite animation loops unless absolutely necessary.
+- Do not animate off-screen components.
+- Pause animations when the app is backgrounded.
+- Avoid unnecessary recompositions.
+- Avoid expensive blur, particle effects and continuous shadows.
+- Avoid unnecessary GPU-intensive rendering.
+- Avoid keeping the mascot animated when the screen is idle.
+- Use static artwork when animation adds no meaningful value.
+- Respect Android's system animation and reduced-motion preferences.
+- Use lightweight vector or sprite assets where practical.
+- Do not run background animation services.
+
+Provide a reduced-motion option.
+
+The application must remain responsive and power-efficient on ordinary Android phones.
+
+# 5. HOME DASHBOARD REDESIGN
+
+Create a beautiful, information-rich but uncluttered home dashboard.
+
+Improve the visual presentation of:
+- Daily progress circular indicator.
+- Monthly progress circular indicator.
+- Daily and monthly point totals.
+- Eight daily time blocks.
+- Upcoming deadlines.
+- Upcoming lectures.
+- Personal agenda.
+- Sleep tracker.
+- Freestyle status.
+- Daily motivational line.
+- Mascot.
+- Quick actions.
+- Recent activity.
+
+Use circular progress rings for major statistics.
+
+Use compact rectangular cards for upcoming items.
+
+Use horizontally scrollable deadline cards.
+
+Make the dashboard configurable. Users should be able to rearrange, hide and show supported sections.
+
+Do not change existing scoring logic or progress calculations.
+
+# 6. CALENDAR AND AGENDA
+
+Create a premium calendar experience.
+
+Include:
+- Beautiful monthly calendar.
+- Clear selected-date indicator.
+- Today indicator.
+- Category-coloured event markers.
+- Multiple event indicators.
+- Smooth month navigation.
+- Expandable selected-day agenda.
+- Daily and monthly navigation.
+- Easy quick-add actions.
+
+Use a clean combination of circular date selection and rectangular event cards.
+
+Preserve all existing calendar item types and their behaviours.
+
+The agenda should distinguish College and Personal sections clearly.
+
+# 7. COLLEGE EXPERIENCE
+
+Redesign all College screens consistently.
+
+Improve:
+- Semester overview.
+- Subject cards.
+- Timetable.
+- Attendance percentage.
+- Attended, absent and pending status.
+- Lecture details.
+- Exams.
+- Assignments.
+- Internal marks.
+- Results.
+- Import preview.
+
+Use colourful attendance indicators, clear progress rings and well-organised subject cards.
+
+Do not alter attendance calculations, academic rules or existing import functionality.
+
+# 8. REVIEWS, JOURNAL AND FREESTYLE
+
+Create distinct but visually related experiences.
+
+### Reviews
+Use beautiful review cards, ratings, category icons, covers and organised detail pages.
+
+### Journal
+Use a calm, readable writing interface with attractive date headers, mood indicators and privacy-conscious design.
+
+### Freestyle
+Create a visually engaging ON/PAUSE/OFF control.
+
+Use circular activity indicators and compact activity cards.
+
+Make the current state immediately understandable.
+
+Never expose private diary content through widgets or notifications.
+
+# 9. SLEEP AND ALARMS
+
+### Sleep
+Use a large circular sleep-duration indicator, target comparison and weekly visualisation.
+
+### Alarms
+Design a premium alarm interface with:
+- Large readable time.
+- Clear AM/PM.
+- Repeat-day selectors.
+- Sound options.
+- Snooze and dismiss.
+- Attractive alarm cards.
+- A distinctive ringing screen.
+
+The ringing screen must prioritise readability and functionality over decorative effects.
+
+Keep alarm functionality reliable when the application is in the background.
+
+# 10. MASCOT DESIGN SYSTEM — VERY IMPORTANT
+
+Create a distinctive mascot identity for Luma.
+
+Do not use one generic mascot image repeatedly.
+
+Generate multiple original mascot models, each with a recognisable personality and visual identity.
+
+The mascot should feel like a memorable companion that belongs to Luma.
+
+### A. Generate multiple mascot models
+
+Create at least 8 distinct mascot designs.
+
+Explore different visual concepts, such as:
+- A soft leafy creature.
+- A tiny cloud companion.
+- A rounded animal-like creature.
+- A small moon-inspired creature.
+- A gentle plant-inspired creature.
+- A fluffy pebble-like companion.
+- A star-inspired companion.
+- A cute abstract fantasy creature.
+
+These are creative directions, not restrictions.
+
+Each mascot must have:
+- A unique silhouette.
+- A recognisable face.
+- Distinctive colours.
+- A consistent illustration style.
+- A memorable personality.
+- A name.
+- A short personality description.
+
+Do not make them simple recolours of the same character.
+
+All mascot artwork must be original and visually consistent with Luma's branding.
+
+### B. Generate expressions for EVERY mascot
+
+Each mascot must have a complete expression collection:
+
+1. Neutral.
+2. Happy.
+3. Very happy.
+4. Celebrate.
+5. Sleepy.
+6. Sad.
+7. Disappointed.
+8. Worried.
+9. Panic.
+10. Crying.
+11. Angry.
+12. Focused.
+13. Curious.
+14. Encouraging.
+15. Resting.
+
+The expressions must be genuinely different facial and body poses, not just colour changes.
+
+Maintain consistent character proportions, face placement, design and recognisable identity across expressions.
+
+### C. Mascot asset production
+
+Create an organised asset collection.
+
+For every mascot:
+- Individual transparent-background PNG artwork.
+- Consistent image dimensions.
+- Face and body proportions preserved.
+- High-resolution master artwork.
+- Smaller optimised widget artwork.
+- Separate expression assets.
+- Clear asset naming conventions.
+
+Where supported, also create lightweight animation assets using sprite sheets or vector animation.
+
+Do not place text, labels or decorative backgrounds inside the mascot artwork.
+
+The mascot must look good at both small widget sizes and large in-app sizes.
+
+### D. Mascot animation
+
+Create subtle animations for:
+- Blinking.
+- Breathing.
+- Small idle movements.
+- Happy reactions.
+- Celebrations.
+- Sleep.
+- Sadness.
+- Encouragement.
+
+Use short, event-triggered animations.
+
+Idle animations must be optional and must stop when unnecessary.
+
+Do not continuously animate the mascot in the background.
+
+### E. Mascot selection
+
+Build a beautiful mascot selection screen.
+
+Users should be able to:
+- Browse all mascot models.
+- Preview their expressions.
+- Select their favourite.
+- Change mascots whenever they want.
+- Preview the mascot in the home dashboard.
+- Preview the widget appearance.
+
+Persist the selected mascot and its settings.
+
+### F. Mascot behaviour
+
+Preserve Luma's existing mascot scoring and expression rules.
+
+Do not make the mascot instantly happy after completing one task.
+
+Keep progress score and mascot expression as separate concepts.
+
+The mascot must not judge personal tasks or automatically react to private personal activity.
+
+---
+
+# 11. SETTINGS AND CUSTOMISATION
+
+Redesign settings as a professional, searchable settings experience.
+
+Use:
+- Clear categories.
+- Attractive settings cards.
+- Compact switches.
+- Selection sheets.
+- Colour previews.
+- Font previews.
+- Mascot previews.
+- Customisation controls.
+
+Include a live appearance preview where practical.
+
+Preserve existing customisation features, including:
+- Themes.
+- Accent colours.
+- Fonts.
+- Font sizes.
+- Category colours.
+- Motivational lines.
+- Points and rules.
+- Category names.
+- Mascot thresholds.
+- Widget settings.
+- Reminder settings.
+- Privacy settings.
+
+# 12. WIDGET DESIGN
+
+Give all Luma widgets a consistent visual identity.
+
+Redesign:
+- Mascot widget.
+- Monthly calendar widget.
+- Agenda widget.
+
+Use clean surfaces, category colours, legible typography and appropriately sized controls.
+
+Widgets must remain lightweight.
+
+Avoid unnecessary frequent refreshes and continuously running animations.
+
+Respect Android widget limitations.
+
+# 13. DESIGN SYSTEM AND CODE QUALITY
+
+Before implementation, establish a reusable design system.
+
+Define:
+- Colour tokens.
+- Typography scale.
+- Spacing scale.
+- Corner-radius scale.
+- Elevation system.
+- Icon sizing.
+- Button variants.
+- Card variants.
+- Animation durations.
+- Screen margins.
+- Responsive layout rules.
+
+Use reusable Jetpack Compose components rather than duplicating styles.
+
+Keep UI code maintainable and separate from business logic.
+
+Use appropriate accessibility descriptions, semantic labels, scalable text and touch targets.
+
+Support different Android screen sizes and display densities.
+
+# 14. IMPLEMENTATION RULES
+
+1. Inspect the complete product specification and all existing feature requirements.
+2. Build a complete screen-by-screen UI plan.
+3. Establish the design system first.
+4. Implement the redesigned components.
+5. Apply the design consistently across every screen.
+6. Generate and integrate the mascot asset collection.
+7. Implement battery-efficient animations.
+8. Preserve all existing data and functionality.
+9. Test navigation, interactions, themes and responsiveness.
+10. Test widgets, alarms, notifications and background behaviour.
+11. Check for crashes, broken controls and visual inconsistencies.
+12. Run a complete build and resolve compilation errors.
+
+Do not:
+- Remove features to simplify the UI.
+- Replace real functionality with dummy data.
+- Add buttons that do nothing.
+- Break database or existing records.
+- Change business rules without explicit approval.
+- Use placeholder mascot artwork in the final implementation.
+- Add unnecessary dependencies or background services.
+
+# 15. FINAL QUALITY STANDARD
+
+The finished Luma 2.0 should feel like a professionally designed commercial Android application.
+
+It should be:
+- Visually beautiful.
+- Bright and modern.
+- Highly customisable.
+- Consistent across all screens.
+- Responsive.
+- Accessible.
+- Battery efficient.
+- Smooth without excessive animation.
+- Reliable and fully functional.
+
+Pay particular attention to the quality of the mascot collection. It should become one of Luma's most recognisable features.
+
+**Final instruction:** Prioritise exceptional UI/UX quality, thoughtful interaction design, original mascot artwork and efficient implementation. Do not stop after redesigning the Home screen. Redesign the entire application.

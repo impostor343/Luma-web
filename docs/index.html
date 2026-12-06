@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="EUCALYPTUS" data-font="LUMA_SANS" data-font-scale="MEDIUM">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LUMA — Web Edition</title>
+  <meta name="description" content="LUMA Web Edition: calm minimalist daily rhythm, 8-block scoring, Google Calendar-style day timeline, College attendance & GTU SPI/CPI/CGPA tracker, Private Journal, Alarms, Sleep, Freestyle, and sculpted interactive companion." />
+  <meta name="theme-color" content="#F6F6F4" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/luma-icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Tablet / Desktop Navigation Rail -->
+    <aside class="side-rail" id="side-rail" aria-label="Sidebar navigation"></aside>
+
+    <!-- Main Stage -->
+    <div class="main-stage">
+      <header class="topbar" id="topbar"></header>
+      <main class="page-container" id="page-container"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Minimalist Pill Dock -->
+  <div class="mobile-dock-wrap">
+    <nav class="mobile-dock" id="mobile-dock" aria-label="Bottom navigation"></nav>
+  </div>
+
+  <!-- Modals & Toasts -->
+  <div id="modal-host"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

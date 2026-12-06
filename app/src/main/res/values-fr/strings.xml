@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LUMA</string>
+    <string name="app_tagline">Votre vie, réunie.</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_calendar">Calendrier</string>
+    <string name="nav_college">Études</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_alarms">Alarmes</string>
+    <string name="nav_settings">Paramètres</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_skip">Ignorer</string>
+    <string name="action_reset">Réinitialiser</string>
+    <string name="action_confirm">Confirmer</string>
+    <string name="home_daily_progress">Aujourd\'hui</string>
+    <string name="home_monthly_progress">Ce mois-ci</string>
+    <string name="home_time_blocks">Blocs de 3 heures</string>
+    <string name="home_upcoming_deadlines">Échéances</string>
+    <string name="home_today_agenda">Agenda du jour</string>
+    <string name="home_today_lectures">Cours du jour</string>
+    <string name="home_sleep_card">Sommeil</string>
+    <string name="home_freestyle_card">Mode libre</string>
+    <string name="home_daily_line">Note du jour</string>
+    <string name="home_quick_add">Ajout rapide</string>
+    <string name="journal_tab_diary">Journal intime</string>
+    <string name="journal_tab_reviews">Critiques</string>
+    <string name="widget_mascot_name">Mascotte Luma</string>
+    <string name="widget_calendar_name">Calendrier Luma</string>
+    <string name="widget_agenda_name">Agenda Luma</string>
+    <string name="alarm_ring_dismiss">Arrêter</string>
+    <string name="alarm_ring_snooze">Répéter</string>
+    <string name="rulebook_title">Livre des règles</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_search_hint">Rechercher paramètres ou règles…</string>
+    <string name="privacy_notice_short">Vos données restent stockées localement sur votre appareil par défaut. Vous contrôlez les sauvegardes et préférences publicitaires.</string>
+    <string name="language_label">Langue</string>
+    <string name="ad_label_sponsored">Sponsorisé</string>
+</resources>
